@@ -35,14 +35,18 @@ css/style.css           numbered sections, tokens at the top
 js/main.js              one function per feature, booted from start()
 assets/resume.pdf       the file behind every "Download resume" link
 assets/images/og.png    social preview, 1200 x 630
-assets/icons/           favicon
+assets/icons/           favicon, touch icon
+robots.txt, llms.txt    crawler access, plain-text summary for AI tools
+.github/                daily refresh of the Activity section
+tools/set_url.py        writes the public address everywhere it is needed
 ```
 
 ## Edit before launch
 
 Search `index.html` for `EDIT:`.
 
-1. **Deployed URL**: add a canonical link and `og:url`, and make the two `og.png` URLs absolute.
+1. **Deployed URL**: run `python3 tools/set_url.py https://your-address`. It writes the canonical link,
+   `og:url`, image URLs, structured data, `sitemap.xml`, `robots.txt` and `llms.txt`. Run it again after content edits.
 2. **Campus Rank technologies**: the resume lists none, so the line is hidden.
 3. **Certifications**: none on the resume, so the list is hidden.
 
@@ -54,3 +58,17 @@ Colors and type are the tokens in `:root`. Timeline bars read `data-from` and `d
 - **Reduced motion**: no preloader, pinning or scrubbing. All content is static and complete.
 - **Touch and under 900px**: native scrolling, vertical stack, no custom cursor.
 - **GSAP blocked or no JavaScript**: the page still renders and reads in full.
+
+## Search and AI answers
+
+- **Structured data**: ProfilePage, Person, WebSite, projects and FAQPage, in the head of `index.html`.
+- **Quick answers**: visible text and the FAQPage block must say the same thing. Edit both, and `llms.txt`.
+- **Do not upload** `COPY.md`, `README.md` or `tools/`. `robots.txt` asks crawlers to skip them but does not hide them.
+- `robots.txt` and `llms.txt` only work at the root of a domain, so prefer a custom domain or a `username.github.io` site.
+
+## Activity section
+
+GitHub, LeetCode, Codeforces and CodeChef numbers are written into `index.html` by
+`python3 .github/scripts/update_stats.py`, from public profiles, with no tokens. On GitHub, the
+`stats.yml` workflow runs it daily. If a site cannot be read, its last numbers stay. Edit the markup
+in the script, since anything between the `stats` markers is overwritten.

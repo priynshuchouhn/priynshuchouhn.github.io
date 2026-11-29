@@ -1,28 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" prefix="og: https://ogp.me/ns# profile: https://ogp.me/ns/profile#">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Priyanshu Chouhan | Backend Software Engineer, Java and Spring Boot</title>
-  <meta name="description" content="Priyanshu Chouhan is a backend-focused software engineer in Mumbai who designs APIs, queues and data layers that stay fast under load. Java, Spring Boot, PostgreSQL, MongoDB, Redis.">
+  <meta name="description" content="Priyanshu Chouhan is a backend software engineer in Mumbai who cut API latency 30% on a platform with 320K+ users. Java, Spring Boot, PostgreSQL, MongoDB, Redis.">
   <meta name="author" content="Priyanshu Chouhan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#080808">
   <meta name="color-scheme" content="dark">
 
-  <!-- EDIT: once deployed, add <link rel="canonical"> and og:url, and make both image URLs absolute. -->
-  <meta property="og:type" content="website">
+  <!-- EDIT: once you know the address, run: python3 tools/set_url.py https://your-address
+       It fills in the canonical link, og:url, absolute image URLs, structured data, sitemap.xml, robots.txt and llms.txt. -->
+  <!-- site-url:start -->
+  <link rel="canonical" href="https://priynshuchouhn.github.io/">
+  <meta property="og:url" content="https://priynshuchouhn.github.io/">
+  <!-- site-url:end -->
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Priyanshu">
+  <meta property="profile:last_name" content="Chouhan">
+  <meta property="profile:username" content="priynshuchouhn">
+  <meta property="og:site_name" content="Priyanshu Chouhan">
+  <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="Priyanshu Chouhan | Backend Software Engineer">
   <meta property="og:description" content="I take the wait out of software. Backend-focused software engineer: APIs, queues and data layers, from architecture to production.">
-  <meta property="og:image" content="assets/images/og.png">
+  <meta property="og:image" content="https://priynshuchouhn.github.io/assets/images/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Priyanshu Chouhan, set in horizontal lanes with green packets running through them">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Priyanshu Chouhan | Backend Software Engineer">
   <meta name="twitter:description" content="I take the wait out of software.">
-  <meta name="twitter:image" content="assets/images/og.png">
+  <meta name="twitter:image" content="https://priynshuchouhn.github.io/assets/images/og.png">
 
+  <link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@300..500&display=swap">
@@ -44,16 +57,259 @@
   <script defer src="js/main.js"></script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Priyanshu Chouhan",
-    "jobTitle": "Software Engineer",
-    "worksFor": { "@type": "Organization", "name": "XYPT Media Pvt. Ltd" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
-    "email": "mailto:priynshuchouhn@gmail.com",
-    "sameAs": ["https://github.com/priynshuchouhn", "https://www.linkedin.com/in/priynshuchouhn/"]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://priynshuchouhn.github.io/#website",
+      "url": "https://priynshuchouhn.github.io/",
+      "name": "Priyanshu Chouhan",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://priynshuchouhn.github.io/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://priynshuchouhn.github.io/#page",
+      "url": "https://priynshuchouhn.github.io/",
+      "name": "Priyanshu Chouhan | Backend Software Engineer, Java and Spring Boot",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://priynshuchouhn.github.io/#website"
+      },
+      "dateModified": "2026-11-29",
+      "mainEntity": {
+        "@id": "https://priynshuchouhn.github.io/#person"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://priynshuchouhn.github.io/assets/images/og.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://priynshuchouhn.github.io/#person",
+      "name": "Priyanshu Chouhan",
+      "givenName": "Priyanshu",
+      "familyName": "Chouhan",
+      "alternateName": "priynshuchouhn",
+      "url": "https://priynshuchouhn.github.io/",
+      "jobTitle": "Software Engineer",
+      "description": "Backend-focused software engineer based in Mumbai, India, building production systems with Java, Spring Boot, PostgreSQL, MongoDB and Redis.",
+      "email": "mailto:priynshuchouhn@gmail.com",
+      "homeLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        }
+      },
+      "worksFor": [
+        {
+          "@type": "EmployeeRole",
+          "roleName": "Software Engineer",
+          "startDate": "2025-09",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "XYPT Media Pvt. Ltd"
+          }
+        },
+        {
+          "@type": "EmployeeRole",
+          "roleName": "Software Engineer",
+          "startDate": "2023-01",
+          "endDate": "2024-09",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Murch Code Technologies"
+          }
+        }
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Thakur Institute of Management Studies, Career Development & Research",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        }
+      },
+      "knowsAbout": [
+        "Backend engineering",
+        "API performance optimization",
+        "Event-driven architecture",
+        "Asynchronous processing",
+        "Real-time systems",
+        "Database query optimization",
+        "Microservices",
+        "Load testing",
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "Redis",
+        "RabbitMQ",
+        "Kafka",
+        "AWS",
+        "Docker",
+        "TypeScript",
+        "React",
+        "Angular"
+      ],
+      "sameAs": [
+        "https://github.com/priynshuchouhn",
+        "https://www.linkedin.com/in/priynshuchouhn/",
+        "https://leetcode.com/u/priynshuchouhn/",
+        "https://codeforces.com/profile/priynshuchouhn",
+        "https://www.codechef.com/users/priynshuchouhn"
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://priynshuchouhn.github.io/#projects",
+      "name": "Projects by Priyanshu Chouhan",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "WebApplication",
+            "@id": "https://priynshuchouhn.github.io/#effiq",
+            "name": "Effiq",
+            "url": "https://exam.effiq.in/",
+            "applicationCategory": "EducationalApplication",
+            "description": "Online examination and assessment platform with secure sessions, autosave, proctoring, behavioral analytics and real-time candidate tracking.",
+            "creator": {
+              "@id": "https://priynshuchouhn.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "WebApplication",
+            "@id": "https://priynshuchouhn.github.io/#mentora",
+            "name": "Mentora",
+            "url": "https://www.trymentora.in/",
+            "applicationCategory": "EducationalApplication",
+            "description": "AI-powered DSA learning and interview preparation platform that reached 15K+ registered users.",
+            "creator": {
+              "@id": "https://priynshuchouhn.github.io/#person"
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "WebApplication",
+            "@id": "https://priynshuchouhn.github.io/#campus",
+            "name": "Campus Rank",
+            "url": "https://campus-rank.vercel.app/",
+            "applicationCategory": "EducationalApplication",
+            "description": "College coding leaderboard and placement platform used by 150+ students.",
+            "creator": {
+              "@id": "https://priynshuchouhn.github.io/#person"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://priynshuchouhn.github.io/#answers",
+      "isPartOf": {
+        "@id": "https://priynshuchouhn.github.io/#page"
+      },
+      "about": {
+        "@id": "https://priynshuchouhn.github.io/#person"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Who is Priyanshu Chouhan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Priyanshu Chouhan is a backend-focused software engineer based in Mumbai, India, working remotely at XYPT Media on a cloud gaming platform with 320K+ registered users. Core technologies: Java, Spring Boot, PostgreSQL, MongoDB and Redis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How has Priyanshu Chouhan improved API performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At XYPT Media, Priyanshu Chouhan reduced API latency by 30% by redesigning MongoDB schemas and indexes and caching frequently accessed data in Redis. On Effiq, caching, query optimization and queue-based processing cut write-heavy API p95 latency from ~1.7–2.1 s to ~200 ms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What scale has Priyanshu Chouhan worked at?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cloud gaming platform with 320K+ registered and up to 12K concurrent users at XYPT Media, a logistics platform supporting 1,000+ monthly orders at Murch Code Technologies, and Mentora, which reached 15K+ registered users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What has Priyanshu Chouhan built?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Priyanshu Chouhan built Mentora, an AI-powered DSA learning and interview preparation platform, Effiq, an online examination and assessment platform, and Campus Rank, a college coding leaderboard and placement platform used by 150+ students."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which technologies does Priyanshu Chouhan use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Languages: Java, TypeScript and JavaScript. Backend: Spring Boot, Hibernate/JPA, RabbitMQ and Kafka. Databases: PostgreSQL, MongoDB, MySQL and Redis. Frontend: React and Angular. Infrastructure: AWS, Docker and GitHub Actions. Testing: k6, JUnit and Mockito."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Has Priyanshu Chouhan led a team?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. At Murch Code Technologies, between January 2023 and September 2024, Priyanshu Chouhan led a three-developer team and owned the end-to-end development of a Java and Spring Boot logistics platform for an Australian client."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What did Priyanshu Chouhan study?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Master of Computer Applications at Thakur Institute of Management Studies, Career Development & Research, Mumbai, from September 2024 to July 2026, with a CGPA of 9.31."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I see Priyanshu Chouhan’s code and problem solving?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Code is on GitHub, and problem solving is on LeetCode, Codeforces and CodeChef. The username is priynshuchouhn on all four."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I contact Priyanshu Chouhan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Email priynshuchouhn@gmail.com, connect on LinkedIn, or read the resume."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -80,6 +336,7 @@
       <a href="#experience" data-nav="experience">Experience<i></i></a>
       <a href="#stack" data-nav="stack">Stack<i></i></a>
       <a href="#work" data-nav="work">Work<i></i></a>
+      <a href="#activity" data-nav="activity">Activity<i></i></a>
       <a href="#education" data-nav="education">Education<i></i></a>
       <a href="#contact" data-nav="contact">Contact<i></i></a>
     </nav>
@@ -97,6 +354,7 @@
       <a href="#experience">Experience</a>
       <a href="#stack">Stack</a>
       <a href="#work">Work</a>
+      <a href="#activity">Activity</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -138,7 +396,7 @@
 
     <!-- ─────────── About ─────────── -->
     <section class="about" id="about" data-section="About" aria-labelledby="about-title">
-      <h2 class="about__title" id="about-title">About</h2>
+      <h2 class="about__title" id="about-title">About Priyanshu Chouhan</h2>
       <p class="about__statement" data-scrub-words>
         Slow software is usually waiting on something: a <em>query,</em> a <em>poll,</em> a <em>write.</em> I find out what, redesign it, and <em>measure it again.</em> Then I work out what happens <em>when it fails.</em>
       </p>
@@ -201,7 +459,7 @@
           <dl class="role__meta">
             <div><dt>Position</dt><dd>Software Engineer, full-time</dd></div>
             <div><dt>Company</dt><dd>XYPT Media Pvt. Ltd</dd></div>
-            <div><dt>Duration</dt><dd>Sep 2025 to present</dd></div>
+            <div><dt>Duration</dt><dd><time datetime="2025-09">Sep 2025</time> to present</dd></div>
             <div><dt>Location</dt><dd>Remote, Jodhpur, Rajasthan</dd></div>
             <div><dt>Built with</dt><dd>MongoDB, Redis, RabbitMQ, WebSocket</dd></div>
           </dl>
@@ -240,7 +498,7 @@
           <dl class="role__meta">
             <div><dt>Position</dt><dd>Software Engineer, full-time</dd></div>
             <div><dt>Company</dt><dd>Murch Code Technologies</dd></div>
-            <div><dt>Duration</dt><dd>Jan 2023 to Sep 2024</dd></div>
+            <div><dt>Duration</dt><dd><time datetime="2023-01">Jan 2023</time> to <time datetime="2024-09">Sep 2024</time></dd></div>
             <div><dt>Location</dt><dd>On-site, Pali, Rajasthan</dd></div>
             <div><dt>Built with</dt><dd>Java, Spring Boot, MySQL, AWS</dd></div>
           </dl>
@@ -433,6 +691,8 @@
           <div class="case__col">
             <h4>The outcome</h4>
             <ul class="facts">
+              <li><b>~200 ms</b> write-heavy API p95, from ~1.7–2.1 s</li>
+              <li><b>~290 ms</b> write-heavy API p99, from ~1.9–2.3 s</li>
               <li><b>~1.5×</b> throughput, from ~360 to 564 iterations</li>
               <li><b>99.8%</b> stable executions</li>
               <li><b>~180–700 ms</b> core API p95, from ~1–3 s</li>
@@ -556,6 +816,99 @@
       </a>
     </section>
 
+    <!-- ─────────── Activity ─────────── -->
+    <!-- Everything between the stats markers is written by .github/scripts/update_stats.py. Edit the template there. -->
+    <section class="activity" id="activity" data-section="Activity" aria-labelledby="activity-title">
+      <h2 class="display" id="activity-title" data-lines>Seven lanes, one year</h2>
+      <!-- stats:start -->
+      <div class="git">
+        <p class="git__n"><b>2,169</b> <span>GitHub contributions in the last year, across public and private repositories, on 220 different days.</span></p>
+        <a class="link" href="https://github.com/priynshuchouhn" target="_blank" rel="me noopener">View GitHub</a>
+      </div>
+      <figure class="year" hidden>
+        <div class="year__plot" role="img" aria-label="Contribution calendar with one lane per weekday: 2,169 contributions on 220 days."></div>
+        <figcaption class="data"><span data-year-out>Each block is a day. Brighter means more contributions.</span></figcaption>
+      </figure>
+
+      <h3 class="judges__title">539 problems solved on three judges</h3>
+      <div class="judges">
+        <article class="judge">
+          <h4><a class="link" href="https://leetcode.com/u/priynshuchouhn/" target="_blank" rel="me noopener">LeetCode</a></h4>
+          <p class="judge__n"><b>185</b> <span>problems solved</span></p>
+          <div class="judge__chart">
+            <ul class="split" aria-label="Problems solved by difficulty"><li style="--w:84"><i></i><span><b>84</b> easy</span></li><li style="--w:81"><i></i><span><b>81</b> medium</span></li><li style="--w:20"><i></i><span><b>20</b> hard</span></li></ul>
+            <p class="data">By difficulty.</p>
+          </div>
+        </article>
+        <article class="judge">
+          <h4><a class="link" href="https://codeforces.com/profile/priynshuchouhn" target="_blank" rel="me noopener">Codeforces</a></h4>
+          <p class="judge__n"><b>57</b> <span>problems solved</span></p>
+          <div class="judge__chart">
+            <ol class="climb" aria-label="Rating after each rated contest"><li><i style="--v:0.504"></i><span>432</span></li><li><i style="--v:0.767"></i><span>657</span></li><li><i style="--v:1.000"></i><span>857</span></li></ol>
+            <p class="data">Rating after each of 3 rated contests.</p>
+          </div>
+        </article>
+        <article class="judge">
+          <h4><a class="link" href="https://www.codechef.com/users/priynshuchouhn" target="_blank" rel="me noopener">CodeChef</a></h4>
+          <p class="judge__n"><b>297</b> <span>problems solved</span></p>
+          <div class="judge__chart">
+            <ol class="climb" aria-label="Rating after each rated contest"><li><i style="--v:0.785"></i><span>900</span></li><li><i style="--v:0.896"></i><span>1028</span></li><li><i style="--v:1.000"></i><span>1147</span></li><li><i style="--v:0.952"></i><span>1092</span></li><li><i style="--v:0.960"></i><span>1101</span></li></ol>
+            <p class="data">Rating after each of 5 rated contests.</p>
+          </div>
+        </article>
+      </div>
+      <p class="data activity__date">Counted from public profiles on <time datetime="2026-11-29">29 November 2026</time>.</p>
+      <script type="application/json" id="activity-data">{"github":{"total":2169,"start":"2025-11-30","days":[2,4,0,0,0,0,0,0,0,0,0,0,0,4,2,2,1,0,0,1,0,10,5,13,1,5,1,1,3,3,2,26,0,0,0,0,0,10,12,5,21,24,0,0,0,0,2,0,1,1,0,6,3,1,0,0,2,11,4,1,5,1,3,0,0,4,0,2,0,0,0,0,0,0,0,0,0,0,5,6,4,3,2,0,0,1,0,0,16,13,11,1,0,0,0,5,0,3,0,7,2,1,0,12,14,14,2,0,0,0,0,0,7,0,0,3,5,5,0,3,5,12,0,2,4,0,0,0,0,1,0,6,1,6,5,2,0,0,2,2,0,0,0,14,3,14,2,4,7,0,21,0,0,5,1,14,5,14,19,3,5,4,10,3,2,2,2,10,37,8,10,14,0,0,0,12,2,0,2,0,2,0,0,2,0,0,0,0,0,0,0,3,6,8,4,7,13,5,2,10,5,11,4,1,9,0,1,4,0,4,3,2,0,6,11,6,1,2,7,3,4,3,1,1,0,0,0,4,0,1,0,0,0,0,0,5,4,10,0,9,12,14,8,15,6,0,0,3,8,26,2,0,0,0,0,18,3,5,0,0,0,1,6,0,0,1,1,0,4,12,5,38,21,9,25,32,14,7,1,8,0,1,0,0,5,0,2,0,4,0,0,2,6,43,11,39,67,64,44,11,22,97,13,9,17,3,1,2,2,11,59,42,43,16,0,0,0,0,2,0,0,0,0,29,10,32,0,26,0,0,2,0,0,5,0,7,0,9,10,29,0,4,0,0,12,0,0,0,0,12,6,0,14,48,31,16,52,12,18,0,0,0,0,1,1],"counted":"2026-11-29"},"leetcode":{"solved":185,"easy":84,"medium":81,"hard":20,"counted":"2026-11-29"},"codeforces":{"solved":57,"ratings":[432,657,857],"counted":"2026-11-29"},"codechef":{"solved":297,"ratings":[900,1028,1147,1092,1101],"counted":"2026-11-29"}}</script>
+      <!-- stats:end -->
+    </section>
+
+    <!-- ─────────── Answers ─────────── -->
+    <!-- Keep these in step with the FAQPage block in the head: the words must match. -->
+    <section class="answers" id="answers" data-section="Answers" aria-labelledby="answers-title">
+      <header class="answers__head">
+        <h2 class="display" id="answers-title" data-lines>Quick answers</h2>
+        <p>In the third person, ready to paste into a hiring note.</p>
+      </header>
+      <div class="answers__list">
+        <div class="answers__row" id="answer-1">
+          <h3>Who is Priyanshu Chouhan?</h3>
+          <p>Priyanshu Chouhan is a backend-focused software engineer based in Mumbai, India, working remotely at XYPT Media on a cloud gaming platform with 320K+ registered users. Core technologies: Java, Spring Boot, PostgreSQL, MongoDB and Redis.</p>
+        </div>
+        <div class="answers__row" id="answer-2">
+          <h3>How has Priyanshu Chouhan improved API performance?</h3>
+          <p>At XYPT Media, Priyanshu Chouhan reduced API latency by 30% by redesigning MongoDB schemas and indexes and caching frequently accessed data in Redis. On Effiq, caching, query optimization and queue-based processing cut write-heavy API p95 latency from ~1.7–2.1 s to ~200 ms.</p>
+        </div>
+        <div class="answers__row" id="answer-3">
+          <h3>What scale has Priyanshu Chouhan worked at?</h3>
+          <p>A cloud gaming platform with 320K+ registered and up to 12K concurrent users at XYPT Media, a logistics platform supporting 1,000+ monthly orders at Murch Code Technologies, and Mentora, which reached 15K+ registered users.</p>
+        </div>
+        <div class="answers__row" id="answer-4">
+          <h3>What has Priyanshu Chouhan built?</h3>
+          <p>Priyanshu Chouhan built <a href="#mentora">Mentora</a>, an AI-powered DSA learning and interview preparation platform, <a href="#effiq">Effiq</a>, an online examination and assessment platform, and <a href="#campus">Campus Rank</a>, a college coding leaderboard and placement platform used by 150+ students.</p>
+        </div>
+        <div class="answers__row" id="answer-5">
+          <h3>Which technologies does Priyanshu Chouhan use?</h3>
+          <p>Languages: Java, TypeScript and JavaScript. Backend: Spring Boot, Hibernate/JPA, RabbitMQ and Kafka. Databases: PostgreSQL, MongoDB, MySQL and Redis. Frontend: React and Angular. Infrastructure: AWS, Docker and GitHub Actions. Testing: k6, JUnit and Mockito.</p>
+        </div>
+        <div class="answers__row" id="answer-6">
+          <h3>Has Priyanshu Chouhan led a team?</h3>
+          <p>Yes. At Murch Code Technologies, between January 2023 and September 2024, Priyanshu Chouhan led a three-developer team and owned the end-to-end development of a Java and Spring Boot logistics platform for an Australian client.</p>
+        </div>
+        <div class="answers__row" id="answer-7">
+          <h3>What did Priyanshu Chouhan study?</h3>
+          <p>Master of Computer Applications at Thakur Institute of Management Studies, Career Development &amp; Research, Mumbai, from September 2024 to July 2026, with a CGPA of 9.31.</p>
+        </div>
+        <div class="answers__row" id="answer-8">
+          <h3>Where can I see Priyanshu Chouhan’s code and problem solving?</h3>
+          <p>Code is on <a href="https://github.com/priynshuchouhn" target="_blank" rel="me noopener">GitHub</a>, and problem solving is on <a href="https://leetcode.com/u/priynshuchouhn/" target="_blank" rel="me noopener">LeetCode</a>, <a href="https://codeforces.com/profile/priynshuchouhn" target="_blank" rel="me noopener">Codeforces</a> and <a href="https://www.codechef.com/users/priynshuchouhn" target="_blank" rel="me noopener">CodeChef</a>. The username is priynshuchouhn on all four.</p>
+        </div>
+        <div class="answers__row" id="answer-9">
+          <h3>How can I contact Priyanshu Chouhan?</h3>
+          <p>Email <a href="mailto:priynshuchouhn@gmail.com">priynshuchouhn@gmail.com</a>, connect on <a href="https://www.linkedin.com/in/priynshuchouhn/" target="_blank" rel="me noopener">LinkedIn</a>, or read the <a href="assets/resume.pdf">resume</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ─────────── Education ─────────── -->
     <section class="edu" id="education" data-section="Education" aria-labelledby="edu-title">
       <h2 class="sr" id="edu-title">Education</h2>
@@ -565,7 +918,7 @@
         <div>
           <h3 data-lines>Master of Computer Applications</h3>
           <p>Thakur Institute of Management Studies, Career Development &amp; Research</p>
-          <p class="edu__when">Sep 2024 to Jul 2026, Mumbai. The second year ran alongside full-time engineering at XYPT.</p>
+          <p class="edu__when"><time datetime="2024-09">Sep 2024</time> to <time datetime="2026-07">Jul 2026</time>, Mumbai. The second year ran alongside full-time engineering at XYPT.</p>
         </div>
       </div>
       <!-- EDIT: certifications and further degrees are not on the resume. Add items and delete the hidden attribute. -->
@@ -589,8 +942,8 @@
 
         <div class="contact__grid">
           <ul class="contact__links">
-            <li><a href="https://www.linkedin.com/in/priynshuchouhn/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://github.com/priynshuchouhn" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/priynshuchouhn/" target="_blank" rel="me noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/priynshuchouhn" target="_blank" rel="me noopener">GitHub</a></li>
             <li><a href="assets/resume.pdf" download="Priyanshu_Chouhan_Software_Engineer.pdf">Resume</a></li>
           </ul>
 

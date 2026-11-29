@@ -1,0 +1,8 @@
+# Every crawler is welcome, including AI search and assistants.
+User-agent: *
+Allow: /
+Disallow: /COPY.md
+Disallow: /README.md
+Disallow: /tools/
+
+Sitemap: https://priynshuchouhn.github.io/sitemap.xml

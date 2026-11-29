@@ -723,6 +723,60 @@
     }
   }
 
+  /* 10b. Activity: a year of GitHub days, one lane per weekday ------------------- */
+  function setupActivity() {
+    const src = $('#activity-data'), plot = $('.year__plot');
+    if (!src || !plot) return;
+    const { start, days } = JSON.parse(src.textContent).github;
+    const DAY = 864e5, t0 = Date.parse(start + 'T00:00:00Z');
+    const lead = new Date(t0).getUTCDay(); // Sunday starts a week
+    const weeks = Math.ceil((lead + days.length) / 7);
+    const date = (i, opt) => new Date(t0 + i * DAY).toLocaleDateString('en-GB', { timeZone: 'UTC', ...opt });
+    // Levels are quartiles of the active days, so one huge day does not dim the rest.
+    const active = days.filter(Boolean).sort((a, b) => a - b);
+    const q = [0.25, 0.5, 0.75].map((f) => active[Math.floor(active.length * f)]);
+    const level = (n) => (n ? 1 + q.filter((v) => n > v).length : 0);
+
+    plot.style.setProperty('--weeks', weeks);
+    let months = '', last = -1, lastWeek = -9;
+    days.forEach((_, i) => {
+      const m = new Date(t0 + i * DAY).getUTCMonth(), w = Math.floor((lead + i) / 7);
+      const tail = i === 0 && new Date(t0).getUTCDate() > 14; // a stub of a month gets no label
+      if (m !== last && !tail && w < weeks - 2 && w - lastWeek > 2) { months += `<span style="left:${(w / weeks) * 100}%">${date(i, { month: 'short' })}</span>`; lastWeek = w; }
+      last = m;
+    });
+    const lanes = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((name, d) => {
+      let cells = '';
+      for (let w = 0; w < weeks; w++) {
+        const i = w * 7 + d - lead, n = days[i];
+        if (n === undefined) { cells += '<i></i>'; continue; }
+        cells += `<i data-i="${i}" data-l="${level(n)}"></i>`;
+      }
+      return `<div class="year__lane"><span>${name}</span><div class="year__cells">${cells}</div></div>`;
+    });
+    plot.innerHTML = `<div class="year__months" aria-hidden="true"><span></span><div>${months}</div></div>${lanes.join('')}`;
+    $('.year').hidden = false;
+
+    const out = $('[data-year-out]'), idle = out.textContent;
+    let on = null;
+    const show = (cell) => {
+      on?.classList.remove('is-on');
+      on = cell;
+      if (!cell) { out.textContent = idle; return; }
+      cell.classList.add('is-on');
+      const i = +cell.dataset.i, n = days[i];
+      out.textContent = `${n || 'No'} contribution${n === 1 ? '' : 's'} on ${date(i, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}.`;
+    };
+    plot.addEventListener('pointerover', (e) => show(e.target.closest('[data-i]')));
+    plot.addEventListener('pointerleave', () => show(null));
+    plot.addEventListener('click', (e) => show(e.target.closest('[data-i]')));
+
+    if (REDUCED) return;
+    // Each weekday's traffic runs in from the left, one lane after another.
+    gsap.from('.year__cells', { clipPath: 'inset(0% 100% 0% 0%)', duration: 1.6, stagger: 0.09, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.year', start: 'top 78%', once: true } });
+    $$('.judge').forEach((el) => gsap.from($$('.split i, .climb i', el), { scaleX: 0, stagger: 0.1, duration: 1.2, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+  }
+
   /* 11. Education, contact ------------------------------------------------------ */
   function setupEducation() {
     if (REDUCED) return;
@@ -818,6 +872,9 @@
     setupCampus();
     maskLines('.hire span');
     $$('.case__body').forEach((el) => !REDUCED && gsap.from(el.children, { opacity: 0, y: 40, stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+    $$('.activity [data-lines]').forEach(maskLines);
+    setupActivity();
+    $$('.answers [data-lines]').forEach(maskLines);
     $$('.edu [data-lines]').forEach(maskLines);
     setupEducation();
     setupContact();

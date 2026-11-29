@@ -1,0 +1,40 @@
+# Priyanshu Chouhan
+
+> Backend-focused software engineer based in Mumbai, India. Works remotely as a Software Engineer at XYPT Media Pvt. Ltd. Core technologies: Java, Spring Boot, PostgreSQL, MongoDB and Redis.
+
+Facts below come from the resume linked under Links.
+
+## Experience
+
+- Software Engineer, XYPT Media Pvt. Ltd, September 2025 to present, remote. Reduced API latency by 30% on a cloud gaming platform with 320K+ registered users and up to 12K concurrent users, by redesigning MongoDB schemas and indexes and caching in Redis. Designed RabbitMQ payment and session workflows with idempotency controls. Built WebSocket real-time event delivery and session allocation safeguards.
+- Software Engineer, Murch Code Technologies, January 2023 to September 2024, on-site in Pali, Rajasthan. Led a three-developer team and owned a Java and Spring Boot logistics platform for an Australian client, with user, admin and delivery-agent portals supporting 1,000+ monthly orders. Deployed and maintained production applications on AWS.
+
+## Projects
+
+- [Effiq](https://exam.effiq.in/): online examination and assessment platform. Write-heavy API p95 latency cut from ~1.7–2.1 s to ~200 ms and p99 from ~1.9–2.3 s to ~290 ms. Throughput up ~1.5x (~360 to 564 iterations) with 99.8% stable executions in k6 load tests.
+- [Mentora](https://www.trymentora.in/): AI-powered DSA learning and interview preparation platform with 15K+ registered users. Breaks problems into five progressive sub-problems and runs AI mock interviews. Uses Gemini 2.5 Pro through OpenRouter, and Neon PostgreSQL.
+- [Campus Rank](https://campus-rank.vercel.app/): college coding leaderboard and placement platform used by 150+ students. [Source](https://github.com/priynshuchouhn/campus-rank)
+
+## Skills
+
+- Languages: Java, TypeScript, JavaScript
+- Frameworks: Spring Boot, React, Angular, Hibernate/JPA
+- Databases: PostgreSQL, MongoDB, MySQL, Redis
+- Platforms: AWS (EC2, S3, Lambda, EventBridge, CloudFront), Docker, Kafka, RabbitMQ, GitHub Actions, CI/CD
+- Testing and performance: k6, JUnit, Mockito, API and query optimization
+- Architecture: microservices, event-driven, async processing, multi-tenancy, RBAC
+
+## Education
+
+- Master of Computer Applications, Thakur Institute of Management Studies, Career Development & Research, Mumbai, September 2024 to July 2026, CGPA 9.31
+
+## Links
+
+- [Portfolio](https://priynshuchouhn.github.io/)
+- [Resume (PDF)](https://priynshuchouhn.github.io/assets/resume.pdf)
+- [GitHub](https://github.com/priynshuchouhn)
+- [LeetCode](https://leetcode.com/u/priynshuchouhn/)
+- [Codeforces](https://codeforces.com/profile/priynshuchouhn)
+- [CodeChef](https://www.codechef.com/users/priynshuchouhn)
+- [LinkedIn](https://www.linkedin.com/in/priynshuchouhn/)
+- Email: priynshuchouhn@gmail.com
