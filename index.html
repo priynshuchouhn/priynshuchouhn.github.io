@@ -1,242 +1,616 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Priyanshu Chouhan - Full Stack Developer | Next.js, Node.js, React</title>
-    
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Priyanshu Chouhan - Full Stack Developer | Next.js, Node.js, React" />
-    <meta name="description" content="Experienced Full Stack Developer specializing in Next.js, React, Node.js, Angular and more. Portfolio showcasing scalable web applications and modern UIs." />
-    <meta name="keywords" content="full stack developer, web developer, React, Next.js, Node.js, JavaScript, TypeScript, MongoDB, PostgreSQL, Mumbai" />
-    <meta name="author" content="Priyanshu Chouhan" />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <!-- This URL represents the canonical address of the portfolio website for Open Graph protocol -->
-    <meta property="og:url" content="https://priynshuchouhn.github.io/" />
-    <meta property="og:title" content="Priyanshu Chouhan - Full Stack Developer" />
-    <meta property="og:description" content="Experienced Full Stack Developer specializing in Next.js, React, Node.js, Angular and more. View my projects and skills." />
-    <meta property="og:image" content="https://res.cloudinary.com/dw1navurk/image/upload/v1742652392/portfolio/omjj1k7fykon1bms8jaz.jpg" />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <!-- This URL represents the canonical address of the portfolio website for Twitter -->
-    <meta property="twitter:url" content="https://priynshuchouhn.github.io/" />
-    <meta property="twitter:title" content="Priyanshu Chouhan - Full Stack Developer" />
-    <meta property="twitter:description" content="Experienced Full Stack Developer specializing in Next.js, React, Node.js, Angular and more. View my portfolio now." />
-    <meta property="twitter:image" content="https://res.cloudinary.com/dw1navurk/image/upload/v1742652392/portfolio/omjj1k7fykon1bms8jaz.jpg" />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://priynshuchouhn.github.io/" />
-    
-    <!-- Preconnect to resources -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
-    <link rel="preconnect" href="https://res.cloudinary.com" />
-    
-    <!-- Schema.org markup for Google -->
-    <script type="application/ld+json">
-    [
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "https://priynshuchouhn.github.io/#person",
-        "mainEntityOfPage": "https://priynshuchouhn.github.io/",
-        "name": "Priyanshu Chouhan",
-        "givenName": "Priyanshu",
-        "familyName": "Chouhan",
-        "alternateName": [
-          "Priyanshu Kailash Chouhan",
-          "Priyanshu Chauhan"
-        ],
-        "email": "priynshuchouhn@gmail.com",
-        "url": "https://priynshuchouhn.github.io/",
-        "image": {
-          "@type": "ImageObject",
-          "url": "https://res.cloudinary.com/dw1navurk/image/upload/v1742652392/portfolio/omjj1k7fykon1bms8jaz.jpg",
-          "width": "800",
-          "height": "1000",
-          "caption": "Priyanshu Chouhan - Full Stack Developer"
-        },
-        "sameAs": [
-          "https://github.com/priynshuchouhn",
-          "https://linkedin.com/in/priynshuchouhn",
-          "https://x.com/priynshuchouhn",
-          "https://instagram.com/thepriynshuchouhn",
-          "https://facebook.com/priynshuchouhn",
-          "https://twitter.com/priynshuchouhn",
-          "https://youtube.com/@priynshuchouhn",
-          "https://snapchat.com/add/priynshuchouhn",
-          "https://g.co/kgs/MdUV4kp"
-        ],
-        "jobTitle": "Full Stack Developer",
-        "hasOccupation": {
-          "@type": "Occupation",
-          "name": "Full Stack Developer",
-          "occupationalCategory": "15-1254",
-          "skills": "Web Development, Cloud Computing, API Design",
-          "estimatedSalary": {
-            "@type": "MonetaryAmountDistribution",
-            "currency": "INR",
-            "percentile10": "800000",
-            "percentile50": "1500000",
-            "percentile90": "2500000"
-          }
-        },
-        "worksFor": [
-          {
-            "@type": "Organization",
-            "@id": "https://murchcode.com/#organization"
-          }
-        ],
-        "description": "Full Stack Developer specializing in Next.js, React, Node.js and modern web technologies.",
-        "knowsAbout": [
-          "Next.js", 
-          "React", 
-          "Node.js", 
-          "JavaScript", 
-          "TypeScript", 
-          "MongoDB", 
-          "PostgreSQL", 
-          "Angular",
-          {
-            "@type": "Thing",
-            "name": "Web Application Architecture",
-            "url": "https://en.wikipedia.org/wiki/Web_application"
-          },
-          {
-            "@type": "Thing",
-            "name": "Cloud Computing",
-            "url": "https://en.wikipedia.org/wiki/Cloud_computing"  
-          }
-        ],
-        "knowsLanguage": [
-          {
-            "@type": "Language",
-            "name": "English",
-            "alternateName": "en"
-          },
-          {
-            "@type": "Language",
-            "name": "Hindi",
-            "alternateName": "hi"
-          }
-        ],
-        "nationality": {
-          "@type": "Country",
-          "name": "India",
-          "identifier": {
-            "@type": "PropertyValue",
-            "propertyID": "ISO 3166-1",
-            "value": "IN"
-          }
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Mumbai",
-          "addressRegion": "Maharashtra",
-          "addressCountry": "India",
-          "postalCode": "400101"
-        },
-        "birthPlace": {
-          "@type": "Place",
-          "name": "India"
-        },
-        "alumniOf": [
-          {
-            "@type": "EducationalOrganization",
-            "name": "Thakur Institute of Management Studies, Career Development & Research",
-            "url": "https://timscdrmumbai.in/",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Mumbai",
-              "addressCountry": "India"
-            }
-          }
-        ],
-        "award": [
-          "Technology Innovator Award",
-          "Web Development Excellence"
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://murchcode.com/#organization",
-        "name": "Murch Code Technologies",
-        "url": "https://murchcode.com",
-        "logo": "https://murchcode.com/wp-content/uploads/2019/03/Untitled-1.png",
-        "member": {
-          "@type": "Person",
-          "@id": "https://priynshuchouhn.github.io/#person"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Mumbai",
-          "addressCountry": "India"
-        },
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Web Development Services",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Full Stack Development"
-              }
-            }
-          ]
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://campusrank.org/#organization",
-        "name": "Campus Rank",
-        "url": "https://campusrank.org",
-        "description": "Track coding progress of students on GFG, LeetCode & HackerRank with Campus Rank. Compete, learn, and rank up!",
-        "foundingDate": "2025",
-        "founder": {
-          "@type": "Person",
-          "@id": "https://priynshuchouhn.github.io/#person"
-        },
-        "logo": "https://campusrank.org/logo.jpg",
-        "knowsAbout": ["Coding", "Programming", "Education", "LeetCode", "GeeksForGeeks", "HackerRank", "Leaderboards", "College Students"],
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Mumbai",
-          "addressCountry": "India"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "https://priynshuchouhn.github.io/#website",
-        "url": "https://priynshuchouhn.github.io/",
-        "name": "Priyanshu Chouhan - Portfolio",
-        "description": "Personal portfolio website of Priyanshu Chouhan, Full Stack Developer",
-        "author": {
-          "@type": "Person",
-          "@id": "https://priynshuchouhn.github.io/#person"
-        },
-        "publisher": {
-          "@type": "Person",
-          "@id": "https://priynshuchouhn.github.io/#person"
-        },
-        "inLanguage": "en-US",
-        "copyrightYear": "2024",
-        "dateCreated": "2022-01-01",
-        "dateModified": "2024-07-01"
-      }
-    ]
-    </script>
-    <script type="module" crossorigin src="/assets/index-DKbp0J9N.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CNFbAzv2.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Priyanshu Chouhan | Backend Software Engineer, Java and Spring Boot</title>
+  <meta name="description" content="Priyanshu Chouhan is a backend-focused software engineer in Mumbai who designs APIs, queues and data layers that stay fast under load. Java, Spring Boot, PostgreSQL, MongoDB, Redis.">
+  <meta name="author" content="Priyanshu Chouhan">
+  <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+
+  <!-- EDIT: once deployed, add <link rel="canonical"> and og:url, and make both image URLs absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Priyanshu Chouhan | Backend Software Engineer">
+  <meta property="og:description" content="I take the wait out of software. Backend-focused software engineer: APIs, queues and data layers, from architecture to production.">
+  <meta property="og:image" content="assets/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Priyanshu Chouhan, set in horizontal lanes with green packets running through them">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Priyanshu Chouhan | Backend Software Engineer">
+  <meta name="twitter:description" content="I take the wait out of software.">
+  <meta name="twitter:image" content="assets/images/og.png">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Martian+Mono:wght@300..500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    /* Marks the document as scripted before first paint, so nothing flashes.
+       If main.js never boots (blocked CDN, offline), the class is removed and
+       the page stays fully readable without animation. */
+    document.documentElement.classList.add('js');
+    window.__bootTimer = setTimeout(function () { document.documentElement.classList.remove('js'); }, 6000);
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollSmoother.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollToPlugin.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/TextPlugin.min.js"></script>
+  <script defer src="js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Priyanshu Chouhan",
+    "jobTitle": "Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "XYPT Media Pvt. Ltd" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressCountry": "IN" },
+    "email": "mailto:priynshuchouhn@gmail.com",
+    "sameAs": ["https://github.com/priynshuchouhn", "https://www.linkedin.com/in/priynshuchouhn/"]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- ─────────── Preloader ─────────── -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__lanes"></div>
+    <div class="loader__inner">
+      <p class="loader__name"><span class="mask"><span>Priyanshu</span></span> <span class="mask"><span>Chouhan</span></span></p>
+      <p class="loader__count">0</p>
+      <span class="loader__bar"><i></i></span>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><i></i><span></span></div>
+
+  <!-- ─────────── Header ─────────── -->
+  <header class="header">
+    <a class="header__name" href="#hero">Priyanshu Chouhan</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about" data-nav="about">About<i></i></a>
+      <a href="#experience" data-nav="experience">Experience<i></i></a>
+      <a href="#stack" data-nav="stack">Stack<i></i></a>
+      <a href="#work" data-nav="work">Work<i></i></a>
+      <a href="#education" data-nav="education">Education<i></i></a>
+      <a href="#contact" data-nav="contact">Contact<i></i></a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn__label">Menu</span>
+      <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <!-- ─────────── Mobile menu ─────────── -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu__lanes" aria-hidden="true"></div>
+    <nav class="menu__nav" aria-label="Mobile">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:priynshuchouhn@gmail.com">priynshuchouhn@gmail.com</a>
+      <a href="assets/resume.pdf" download="Priyanshu_Chouhan_Software_Engineer.pdf">Download resume</a>
+    </div>
+  </div>
+
+  <div id="smooth-wrapper">
+  <div id="smooth-content">
+  <main>
+
+    <!-- ─────────── Hero ─────────── -->
+    <section class="hero" id="hero" data-section="Intro" aria-labelledby="hero-name">
+      <h1 class="hero__name" id="hero-name"><span>Priyanshu</span> <span>Chouhan</span></h1>
+      <canvas class="hero__canvas" aria-hidden="true" data-cursor="Hold"></canvas>
+
+      <div class="hero__foot">
+        <p class="hero__headline" data-hero>I take the wait out of software.</p>
+
+        <div class="hero__intro" data-hero>
+          <p>Backend-focused software engineer who ships full stack. I design the APIs, queues and data layers behind products with thousands of users, and take them from architecture to production.</p>
+          <p class="hero__stack">Java, Spring Boot, PostgreSQL, MongoDB, Redis</p>
+          <p class="status"><i aria-hidden="true"></i><span>Now: Software Engineer at XYPT Media, remote</span></p>
+        </div>
+
+        <div class="hero__cta" data-hero>
+          <a class="btn btn--solid" href="#work" data-magnetic><span>Explore my work</span></a>
+          <a class="btn" href="assets/resume.pdf" download="Priyanshu_Chouhan_Software_Engineer.pdf" data-magnetic><span>Download resume</span></a>
+        </div>
+      </div>
+
+      <div class="hero__meter" data-hero>
+        <button class="load-btn" type="button">Press and hold to send traffic</button>
+        <p class="data"><span data-inflight>0</span> in flight, <span data-frame>0.0</span> ms per frame in your browser</p>
+      </div>
+    </section>
+
+    <!-- ─────────── About ─────────── -->
+    <section class="about" id="about" data-section="About" aria-labelledby="about-title">
+      <h2 class="about__title" id="about-title">About</h2>
+      <p class="about__statement" data-scrub-words>
+        Slow software is usually waiting on something: a <em>query,</em> a <em>poll,</em> a <em>write.</em> I find out what, redesign it, and <em>measure it again.</em> Then I work out what happens <em>when it fails.</em>
+      </p>
+
+      <div class="about__story">
+        <div data-story>
+          <h3>What I build</h3>
+          <p>Cloud gaming sessions, shipment workflows, online exams, AI-powered DSA practice. Different products with the same hard parts: state that has to be right, and many people arriving at once.</p>
+        </div>
+        <div data-story>
+          <h3>How I work</h3>
+          <p>I own the path to production. I led a three-developer team through a logistics platform at Murch Code, and owned <a href="#mentora">Mentora</a> from architecture to deployment.</p>
+        </div>
+        <div data-story>
+          <h3>What keeps me learning</h3>
+          <p>Problems that need a tool I haven’t used yet. RabbitMQ workflows at XYPT, k6 for <a href="#effiq">Effiq</a>, LLM evaluation for Mentora. And a master’s degree, with a full-time role through its second year.</p>
+        </div>
+      </div>
+
+      <dl class="ledger">
+        <div class="ledger__row">
+          <dt>Registered users on the cloud gaming platform whose backend I work on at XYPT</dt>
+          <dd><span data-count="320" data-suffix="K+">320K+</span></dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Concurrent users it serves at its busiest</dt>
+          <dd><span data-count="12" data-suffix="K">12K</span></dd>
+        </div>
+        <div class="ledger__row">
+          <dt>API latency cut there, with new MongoDB schemas and indexes and a Redis cache</dt>
+          <dd><span data-count="30" data-suffix="%">30%</span></dd>
+        </div>
+        <div class="ledger__row">
+          <dt>Monthly orders supported by the logistics platform my team delivered</dt>
+          <dd><span data-count="1000" data-suffix="+">1,000+</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ─────────── Experience ─────────── -->
+    <section class="exp" id="experience" data-section="Experience" aria-labelledby="exp-title">
+      <h2 class="display" id="exp-title" data-lines>Learned in production</h2>
+
+      <!-- Spans are positioned to scale by main.js from data-from / data-to (YYYY-MM, or "now"). -->
+      <figure class="trace" aria-label="Timeline drawn to scale. Murch Code Technologies, January 2023 to September 2024. Master of Computer Applications, September 2024 to July 2026. XYPT Media, September 2025 to present, overlapping the degree.">
+        <div class="trace__axis" aria-hidden="true"></div>
+        <div class="trace__rows">
+          <div class="trace__row"><a class="span" href="#role-murch" data-from="2023-01" data-to="2024-09"><b></b><span>Murch Code</span></a></div>
+          <div class="trace__row"><a class="span span--dim" href="#education" data-from="2024-09" data-to="2026-07"><b></b><span>Master’s degree</span></a></div>
+          <div class="trace__row"><a class="span span--live" href="#role-xypt" data-from="2025-09" data-to="now"><b></b><span>XYPT Media</span></a></div>
+          <div class="trace__overlap" data-from="2025-09" data-to="2026-07" aria-hidden="true"></div>
+        </div>
+        <figcaption>The shaded window is September 2025 to July 2026: a full-time engineering role and a master’s degree, running concurrently.</figcaption>
+      </figure>
+
+      <article class="role" id="role-xypt">
+        <header class="role__head">
+          <h3 class="role__company" data-lines>XYPT Media</h3>
+          <p class="role__lede">Keeping a cloud gaming platform quick, and its sessions correct, for 320K+ registered users.</p>
+          <dl class="role__meta">
+            <div><dt>Position</dt><dd>Software Engineer, full-time</dd></div>
+            <div><dt>Company</dt><dd>XYPT Media Pvt. Ltd</dd></div>
+            <div><dt>Duration</dt><dd>Sep 2025 to present</dd></div>
+            <div><dt>Location</dt><dd>Remote, Jodhpur, Rajasthan</dd></div>
+            <div><dt>Built with</dt><dd>MongoDB, Redis, RabbitMQ, WebSocket</dd></div>
+          </dl>
+        </header>
+
+        <div class="role__body">
+          <div class="queue" role="img" aria-label="Seventy ticks, one for each user a wait queue held at peak demand, draining as slots free up.">
+            <div class="queue__ticks" aria-hidden="true"></div>
+            <p class="data">Wait queues of up to ~70 users at peak. Each tick is one.</p>
+          </div>
+          <ul class="spans">
+            <li>
+              <h4>API latency down 30%</h4>
+              <p>Redesigned MongoDB schemas and indexes and moved frequently accessed data into Redis, speeding up APIs on a platform with up to 12K concurrent users.</p>
+            </li>
+            <li>
+              <h4>Safe to receive twice</h4>
+              <p>Designed asynchronous payment and session workflows on RabbitMQ, with idempotency controls that guard sensitive operations against duplicates and DB-backed queues that hold up to ~70 waiting users.</p>
+            </li>
+            <li>
+              <h4>The server speaks first</h4>
+              <p>Built WebSocket delivery of queue position, slot availability, session readiness, game and server status, credits and session termination, so clients poll less for state that matters now.</p>
+            </li>
+            <li>
+              <h4>A failed session leaves no one stuck</h4>
+              <p>Engineered allocation and termination safeguards that prevent invalid slot assignment and take users out of the queue correctly when provisioning fails.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="role" id="role-murch">
+        <header class="role__head">
+          <h3 class="role__company" data-lines>Murch Code</h3>
+          <p class="role__lede">Running a delivery business in software, from the first booking to the last payment.</p>
+          <dl class="role__meta">
+            <div><dt>Position</dt><dd>Software Engineer, full-time</dd></div>
+            <div><dt>Company</dt><dd>Murch Code Technologies</dd></div>
+            <div><dt>Duration</dt><dd>Jan 2023 to Sep 2024</dd></div>
+            <div><dt>Location</dt><dd>On-site, Pali, Rajasthan</dd></div>
+            <div><dt>Built with</dt><dd>Java, Spring Boot, MySQL, AWS</dd></div>
+          </dl>
+        </header>
+
+        <div class="role__body">
+          <div class="route" role="img" aria-label="A shipment route: booking, pricing, label, tracking, delivery, payment.">
+            <svg class="route__svg" viewBox="0 0 800 170" aria-hidden="true" focusable="false">
+              <path class="route__base" d="M20 120 H170 V50 H330 V120 H490 V50 H640 V120 H780"/>
+              <path class="route__line" d="M20 120 H170 V50 H330 V120 H490 V50 H640 V120 H780"/>
+              <g class="route__stops">
+                <rect x="14" y="114" width="12" height="12"/><rect x="164" y="44" width="12" height="12"/><rect x="324" y="44" width="12" height="12"/><rect x="484" y="114" width="12" height="12"/><rect x="634" y="44" width="12" height="12"/><rect x="774" y="114" width="12" height="12"/>
+              </g>
+            </svg>
+            <p class="data">Booking, pricing, shipping label, tracking, delivery, payment.</p>
+          </div>
+          <ul class="spans">
+            <li>
+              <h4>One team, three portals</h4>
+              <p>Led a three-developer team and owned a Java and Spring Boot logistics platform end to end, giving an Australian client user, admin and delivery-agent portals that support 1,000+ monthly orders.</p>
+            </li>
+            <li>
+              <h4>From booking to delivery</h4>
+              <p>Engineered dynamic route mapping and shipment workflows in Spring Boot and MySQL, connecting booking, pricing, labels, tracking, delivery status and payment end to end.</p>
+            </li>
+            <li>
+              <h4>Change without a release</h4>
+              <p>Built a configurable CMS and role-based administration, so administrators run content and operational workflows themselves, with no application-level changes.</p>
+            </li>
+            <li>
+              <h4>Shipped, then supported</h4>
+              <p>Deployed and maintained production applications on AWS, carrying work from database design and backend through frontend integration, releases and production support.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- ─────────── Stack ─────────── -->
+    <!-- data-ran on each button is the evidence line shown when the tool is selected. -->
+    <section class="stack" id="stack" data-section="Stack" aria-labelledby="stack-title">
+      <div class="stack__pin">
+        <div class="stack__top">
+          <h2 class="stack__title" id="stack-title">What I build, and with what</h2>
+        </div>
+        <div class="stack__wire" aria-hidden="true"><i></i></div>
+
+        <div class="stack__track">
+          <section class="stage" aria-labelledby="st-lang">
+            <h3 id="st-lang">Languages</h3>
+            <p>Java for services, TypeScript and JavaScript for the web.</p>
+            <ul>
+              <li><button type="button" data-ran="Built the logistics platform backend at Murch Code.">Java</button></li>
+              <li><button type="button">TypeScript</button></li>
+              <li><button type="button">JavaScript</button></li>
+            </ul>
+          </section>
+          <section class="stage" aria-labelledby="st-back">
+            <h3 id="st-back">Backend engineering</h3>
+            <p>APIs, payment flows and message-driven services.</p>
+            <ul>
+              <li><button type="button" data-ran="Order booking, pricing, tracking and payments at Murch Code.">Spring Boot</button></li>
+              <li><button type="button">Hibernate/JPA</button></li>
+              <li><button type="button" data-ran="Asynchronous payment and gaming-session workflows at XYPT.">RabbitMQ</button></li>
+              <li><button type="button">Kafka</button></li>
+            </ul>
+          </section>
+          <section class="stage" aria-labelledby="st-arch">
+            <h3 id="st-arch">Architecture</h3>
+            <p>Event-driven workflows, async processing, role-based access.</p>
+            <ul>
+              <li><button type="button">Microservices</button></li>
+              <li><button type="button" data-ran="Real-time event delivery at XYPT, event ingestion in Effiq.">Event-driven</button></li>
+              <li><button type="button" data-ran="Payments and sessions at XYPT. Answer submissions and analytics in Effiq.">Async processing</button></li>
+              <li><button type="button">Multi-tenancy</button></li>
+              <li><button type="button" data-ran="Role-based administration at Murch Code.">RBAC</button></li>
+            </ul>
+          </section>
+          <section class="stage" aria-labelledby="st-data">
+            <h3 id="st-data">Database engineering</h3>
+            <p>Schema and index design, query tuning, caching.</p>
+            <ul>
+              <li><button type="button" data-ran="Neon PostgreSQL is the primary datastore of Mentora.">PostgreSQL</button></li>
+              <li><button type="button" data-ran="Redesigned schemas and indexes at XYPT, part of a 30% latency cut.">MongoDB</button></li>
+              <li><button type="button" data-ran="Caches platform data at XYPT, and took load off Effiq.">Redis</button></li>
+              <li><button type="button" data-ran="Shipment workflows at Murch Code.">MySQL</button></li>
+            </ul>
+          </section>
+          <section class="stage" aria-labelledby="st-front">
+            <h3 id="st-front">Frontend engineering</h3>
+            <p>Web interfaces, integrated with the APIs behind them.</p>
+            <ul>
+              <li><button type="button">React</button></li>
+              <li><button type="button">Angular</button></li>
+            </ul>
+          </section>
+          <section class="stage stage--dense" aria-labelledby="st-cloud">
+            <h3 id="st-cloud">Cloud and DevOps</h3>
+            <p>Deployment, releases and production support.</p>
+            <ul>
+              <li><button type="button" data-ran="AWS toolkit. Deployed and maintained production applications on AWS at Murch Code.">EC2</button></li>
+              <li><button type="button" data-ran="AWS toolkit. Deployed and maintained production applications on AWS at Murch Code.">S3</button></li>
+              <li><button type="button" data-ran="AWS toolkit. Deployed and maintained production applications on AWS at Murch Code.">Lambda</button></li>
+              <li><button type="button" data-ran="AWS toolkit. Deployed and maintained production applications on AWS at Murch Code.">EventBridge</button></li>
+              <li><button type="button" data-ran="AWS toolkit. Deployed and maintained production applications on AWS at Murch Code.">CloudFront</button></li>
+              <li><button type="button">Docker</button></li>
+              <li><button type="button">CI/CD</button></li>
+              <li><button type="button">GitHub Actions</button></li>
+            </ul>
+          </section>
+          <section class="stage stage--dense" aria-labelledby="st-test">
+            <h3 id="st-test">Performance and testing</h3>
+            <p>Load tests, latency tuning, unit tests, version control.</p>
+            <ul>
+              <li><button type="button" data-ran="Load-tested Effiq from ~360 to 564 iterations, 99.8% stable.">k6</button></li>
+              <li><button type="button" data-ran="Extensive k6 runs and performance tuning on Effiq.">Load testing</button></li>
+              <li><button type="button" data-ran="Effiq write-heavy p95 down to ~200 ms. XYPT API latency down 30%.">API performance</button></li>
+              <li><button type="button" data-ran="Schema, index and query work at XYPT and in Effiq.">Query optimization</button></li>
+              <li><button type="button">JUnit</button></li>
+              <li><button type="button">Mockito</button></li>
+              <li><button type="button">Git</button></li>
+              <li><button type="button">GitHub</button></li>
+            </ul>
+          </section>
+        </div>
+
+        <p class="stack__readout" aria-live="polite"><b></b><span>Select a tool to see where I used it.</span></p>
+      </div>
+    </section>
+
+    <!-- ─────────── Work ─────────── -->
+    <section class="work" id="work" data-section="Work" aria-labelledby="work-title">
+      <h2 class="display work__title" id="work-title" data-lines>Three products, three hard problems</h2>
+
+      <!-- Effiq -->
+      <article class="case case--effiq" aria-labelledby="effiq">
+        <header class="case__head">
+          <h3 class="case__name" id="effiq" data-stretch>Effiq</h3>
+          <div class="case__intro">
+            <p class="case__line">Exam day is a load test.</p>
+            <p class="case__what">Effiq, an online examination and assessment platform</p>
+          </div>
+        </header>
+
+        <div class="rig" data-reveal>
+          <div class="rig__bar">
+            <p class="rig__title">Feel what two seconds costs. Both lanes run in real time.</p>
+            <div class="rig__tabs" role="group" aria-label="Latency percentile">
+              <button type="button" aria-pressed="true" data-p="95">p95</button>
+              <button type="button" aria-pressed="false" data-p="99">p99</button>
+            </div>
+          </div>
+          <div class="lane" data-lane="before">
+            <p class="lane__label">Before <span data-range>~1.7 to 2.1 s</span></p>
+            <div class="lane__track"><i></i></div>
+            <p class="lane__time data"><span>0</span> ms</p>
+          </div>
+          <div class="lane lane--after" data-lane="after">
+            <p class="lane__label">After <span data-range>~200 ms</span></p>
+            <div class="lane__track"><i></i></div>
+            <p class="lane__time data"><span>0</span> ms</p>
+          </div>
+          <div class="rig__foot">
+            <button class="btn btn--solid" type="button" data-run><span>Send a request</span></button>
+            <p class="data">Write-heavy API latency from k6 load tests. The slow lane replays the top of its measured range.</p>
+          </div>
+        </div>
+
+        <div class="case__body">
+          <div class="case__col">
+            <h4>The problem</h4>
+            <p>In an online exam everyone arrives at once and every answer has to be saved. Under load, write-heavy calls took around two seconds at p95.</p>
+          </div>
+          <div class="case__col">
+            <h4>The solution</h4>
+            <p>An assessment platform with secure sessions, autosave, proctoring, behavioral analytics and real-time candidate tracking.</p>
+          </div>
+          <div class="case__col">
+            <h4>The hard part</h4>
+            <p>Answers, events and analytics all write while the exam is running, and a candidate should not have to wait on any of them.</p>
+          </div>
+          <div class="case__col">
+            <h4>The decisions</h4>
+            <p>Take answer submissions, event ingestion and analytics off the request path with queues. Cache in Redis. Optimize the queries that remain. Test it all with k6.</p>
+          </div>
+          <div class="case__col">
+            <h4>My part</h4>
+            <p>Engineered the platform, implemented the caching, query and queueing work, and ran the load tests and tuning that measured it.</p>
+          </div>
+          <div class="case__col">
+            <h4>The outcome</h4>
+            <ul class="facts">
+              <li><b>~1.5×</b> throughput, from ~360 to 564 iterations</li>
+              <li><b>99.8%</b> stable executions</li>
+              <li><b>~180–700 ms</b> core API p95, from ~1–3 s</li>
+            </ul>
+          </div>
+        </div>
+        <footer class="case__foot">
+          <p>Redis, queue-based async processing, k6</p>
+          <a class="link" href="https://exam.effiq.in/" target="_blank" rel="noopener">Visit Effiq</a>
+        </footer>
+      </article>
+
+      <!-- Mentora -->
+      <article class="case case--mentora" aria-labelledby="mentora">
+        <div class="mentora__stage">
+          <header class="mentora__text">
+            <h3 class="case__name" id="mentora" data-stretch>Mentora</h3>
+            <p class="case__line">The answer is five smaller questions.</p>
+            <p class="case__what">AI-powered DSA learning and interview preparation</p>
+          </header>
+<div class="steps" aria-label="Diagram: one problem becomes five progressive sub-problems">
+          <p class="steps__label data">One DSA problem</p>
+          <ol class="steps__list">
+            <li><button type="button">1</button></li>
+            <li><button type="button">2</button></li>
+            <li><button type="button">3</button></li>
+            <li><button type="button">4</button></li>
+            <li><button type="button">5</button></li>
+          </ol>
+          <p class="steps__out data" aria-live="polite">Five progressive sub-problems, each with contextual feedback.</p>
+        </div>
+        </div>
+        <div class="case__body">
+          <div class="case__col">
+            <h4>The problem</h4>
+            <p>It is easy to get stuck between reading a DSA problem and knowing how to start solving it.</p>
+          </div>
+          <div class="case__col">
+            <h4>The solution</h4>
+            <p>Each problem becomes five progressive sub-problems, with contextual feedback on the approach. An AI mock interviewer then runs interactive technical interviews.</p>
+          </div>
+          <div class="case__col">
+            <h4>The hard part</h4>
+            <p>Feedback has to address how a learner is thinking while they work. A verdict on the final answer comes too late.</p>
+          </div>
+          <div class="case__col">
+            <h4>The decisions</h4>
+            <p>Gemini 2.5 Pro through OpenRouter evaluates approaches. Neon PostgreSQL is the primary datastore. Frequently accessed problems are cached in the application.</p>
+          </div>
+          <div class="case__col">
+            <h4>My part</h4>
+            <p>Owned it: architecture, development and production deployment, including the learning workflow and the mock-interview system.</p>
+          </div>
+          <div class="case__col">
+            <h4>The outcome</h4>
+            <ul class="facts facts--big"><li><b>15K+</b> registered users</li></ul>
+          </div>
+        </div>
+        <footer class="case__foot">
+          <p>Gemini 2.5 Pro, OpenRouter, Neon PostgreSQL</p>
+          <a class="link" href="https://www.trymentora.in/" target="_blank" rel="noopener">Try Mentora</a>
+        </footer>
+      </article>
+
+      <!-- Campus Rank -->
+      <article class="case case--campus" aria-labelledby="campus">
+        <div class="campus__stage">
+          <div class="board" data-reveal>
+          <div class="board__rows"></div>
+          <div class="board__ctrl">
+            <button type="button" data-add="activity">Log activity</button>
+            <button type="button" data-add="streak">Extend streak</button>
+            <button type="button" data-add="solved">Solve a problem</button>
+          </div>
+          <p class="data">Climb the board. An illustration of the ranking mechanic, not live data.</p>
+          <p class="sr" aria-live="polite" data-rank></p>
+        </div>
+          <header class="campus__text">
+            <h3 class="case__name" id="campus" data-stretch>Campus Rank</h3>
+            <p class="case__line">Placement prep with a scoreboard.</p>
+            <p class="case__what">A college coding leaderboard and placement platform</p>
+          </header>
+        </div>
+        <div class="case__body">
+          <div class="case__col">
+            <h4>The problem</h4>
+            <p>Placement preparation, aptitude practice and coding progress needed one place, and students needed a reason to keep coming back.</p>
+          </div>
+          <div class="case__col">
+            <h4>The solution</h4>
+            <p>One platform for preparation, activity tracking, aptitude practice and student rankings.</p>
+          </div>
+          <div class="case__col">
+            <h4>The hard part</h4>
+            <p>A single ranking had to combine three kinds of effort: activity, learning streaks, and problems solved on external coding platforms.</p>
+          </div>
+          <div class="case__col">
+            <h4>The decisions</h4>
+            <p>Make progress visible and competitive. Let automated email and push notifications keep students engaged.</p>
+          </div>
+          <div class="case__col">
+            <h4>My part</h4>
+            <p>Built and deployed the platform, and designed its ranking system, aptitude assessments and progress tracking.</p>
+          </div>
+          <div class="case__col">
+            <h4>The outcome</h4>
+            <ul class="facts facts--big"><li><b>150+</b> students, and still in active use at the institution</li></ul>
+          </div>
+        </div>
+        <footer class="case__foot">
+          <!-- EDIT: the resume lists no stack for Campus Rank. Fill this in and delete the hidden attribute. -->
+          <p hidden data-placeholder>Add technologies here</p>
+          <a class="link" href="https://campus-rank.vercel.app/" target="_blank" rel="noopener">Visit Campus Rank</a>
+          <a class="link" href="https://github.com/priynshuchouhn/campus-rank" target="_blank" rel="noopener">Read the source</a>
+        </footer>
+      </article>
+
+      <a class="hire" href="#contact" data-cursor="Talk">
+        <span>Got a system that slows down when everyone shows up?</span>
+        <b>Tell me about it</b>
+      </a>
+    </section>
+
+    <!-- ─────────── Education ─────────── -->
+    <section class="edu" id="education" data-section="Education" aria-labelledby="edu-title">
+      <h2 class="sr" id="edu-title">Education</h2>
+      <p class="edu__score" aria-label="CGPA 9.31"><span aria-hidden="true">9.31</span></p>
+      <div class="edu__body">
+        <p class="edu__cgpa">CGPA</p>
+        <div>
+          <h3 data-lines>Master of Computer Applications</h3>
+          <p>Thakur Institute of Management Studies, Career Development &amp; Research</p>
+          <p class="edu__when">Sep 2024 to Jul 2026, Mumbai. The second year ran alongside full-time engineering at XYPT.</p>
+        </div>
+      </div>
+      <!-- EDIT: certifications and further degrees are not on the resume. Add items and delete the hidden attribute. -->
+      <ul class="edu__extra" hidden data-placeholder>
+        <li>Add certification, issuer, year</li>
+      </ul>
+    </section>
+
+    <!-- ─────────── Contact ─────────── -->
+    <section class="contact" id="contact" data-section="Contact" aria-labelledby="contact-title">
+      <div class="contact__lanes" aria-hidden="true"></div>
+      <div class="contact__inner">
+        <h2 class="contact__title" id="contact-title"><span class="mask"><span>Skip</span></span> <span class="mask"><span>the queue.</span></span></h2>
+
+        <p class="contact__lede">Hiring a backend engineer, or building something that has to stay fast? Write to me directly.</p>
+
+        <div class="contact__mail">
+          <a class="contact__email" href="mailto:priynshuchouhn@gmail.com" data-cursor="Write">priynshuchouhn@gmail.com</a>
+          <button class="contact__copy" type="button" data-copy="priynshuchouhn@gmail.com">Copy email</button>
+        </div>
+
+        <div class="contact__grid">
+          <ul class="contact__links">
+            <li><a href="https://www.linkedin.com/in/priynshuchouhn/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/priynshuchouhn" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="assets/resume.pdf" download="Priyanshu_Chouhan_Software_Engineer.pdf">Resume</a></li>
+          </ul>
+
+          <figure class="visit" aria-labelledby="visit-cap">
+            <div class="visit__rows" aria-hidden="true"></div>
+            <figcaption id="visit-cap">Your visit, traced. <span data-visit-total></span> Measured in this tab and sent nowhere.</figcaption>
+          </figure>
+        </div>
+
+        <footer class="foot">
+          <p>Priyanshu Chouhan. Based in Mumbai, working remotely.</p>
+          <a class="foot__top" href="#hero" data-magnetic>Back to top</a>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+  </div>
+  </div>
+
+  <noscript><style>.loader{display:none}</style></noscript>
+</body>
 </html>
