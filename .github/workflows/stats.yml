@@ -1,0 +1,28 @@
+# Refreshes the Activity section once a day. Delete this file to stop it.
+name: Refresh activity stats
+on:
+  schedule:
+    - cron: "37 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: stats
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/update_stats.py
+      - name: Commit and rebuild if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh activity stats"
+          git push
+          # A push made with this token does not start a branch-based Pages build, so ask for one.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

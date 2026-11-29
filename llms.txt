@@ -2,7 +2,7 @@
 
 > Backend-focused software engineer based in Mumbai, India. Works remotely as a Software Engineer at XYPT Media Pvt. Ltd. Core technologies: Java, Spring Boot, PostgreSQL, MongoDB and Redis.
 
-Facts below come from the resume linked under Links.
+Facts below come from the resume linked under Links, and from the project repositories.
 
 ## Experience
 
@@ -13,7 +13,10 @@ Facts below come from the resume linked under Links.
 
 - [Effiq](https://exam.effiq.in/): online examination and assessment platform. Write-heavy API p95 latency cut from ~1.7–2.1 s to ~200 ms and p99 from ~1.9–2.3 s to ~290 ms. Throughput up ~1.5x (~360 to 564 iterations) with 99.8% stable executions in k6 load tests.
 - [Mentora](https://www.trymentora.in/): AI-powered DSA learning and interview preparation platform with 15K+ registered users. Breaks problems into five progressive sub-problems and runs AI mock interviews. Uses Gemini 2.5 Pro through OpenRouter, and Neon PostgreSQL.
-- [Campus Rank](https://campus-rank.vercel.app/): college coding leaderboard and placement platform used by 150+ students. [Source](https://github.com/priynshuchouhn/campus-rank)
+- [Campus Rank](https://campus-rank.vercel.app/): college coding leaderboard and placement platform used by 150+ students. Aggregates LeetCode, HackerRank and GeeksforGeeks profiles. Next.js, Node.js, PostgreSQL, Prisma, NextAuth.js, Axios, Cheerio. [Source](https://github.com/priynshuchouhn/campus-rank)
+- [Trading System](https://priynshuchouhn.github.io/#trading): NSE cash equity and F&O paper-trading platform with real-time market data, a deterministic risk engine and simulated execution. No code path places real-money orders. NestJS, TypeScript, PostgreSQL, Redis, WebSockets, Zerodha Kite market data.
+- [Paisuvo](https://priynshuchouhn.github.io/#paisuvo): India-focused, offline-first expense tracker with encrypted local storage, receipt processing and optional sync. Flutter, NestJS, PostgreSQL, Prisma, Drift, Swift and Kotlin.
+- [Glitch9 Stream](https://priynshuchouhn.github.io/#glitch9): GPU-accelerated game-streaming engine for Windows and NVIDIA GPUs, with WebRTC and RTMPS output. Rust, NVENC, Direct3D 11, DXGI, WASAPI. [Source](https://github.com/priynshuchouhn/glitch9-stream)
 
 ## Skills
 
@@ -22,6 +25,8 @@ Facts below come from the resume linked under Links.
 - Databases: PostgreSQL, MongoDB, MySQL, Redis
 - Platforms: AWS (EC2, S3, Lambda, EventBridge, CloudFront), Docker, Kafka, RabbitMQ, GitHub Actions, CI/CD
 - Testing and performance: k6, JUnit, Mockito, API and query optimization
+- High-level design: caching and data modeling, async and event-driven workflows, real-time delivery, failure handling, load testing, end-to-end architecture
+- Low-level design: interfaces and strategy, adapters, separation of concerns, idempotency, transactional outbox, optimistic concurrency, contract tests
 - Architecture: microservices, event-driven, async processing, multi-tenancy, RBAC
 
 ## Education

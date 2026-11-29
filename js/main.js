@@ -411,7 +411,7 @@
       const text = lab ? lab.dataset.cursor : ext ? 'Open' : '';
       if (text) label.textContent = text;
       cur.classList.toggle('has-label', !!text);
-      cur.classList.toggle('on-accent', !!el?.closest?.('.contact, .btn--solid, .is-you, .header.on-accent, .span--live, .steps li.is-on'));
+      cur.classList.toggle('on-accent', !!el?.closest?.('.contact, .btn--solid, .is-you, .header.on-accent, .span--live, .steps li.is-on, .flow [aria-pressed="true"], .lab__tray [aria-pressed="true"]'));
     };
     let py = 0, queued;
     // Content moves under a still pointer while scrolling, so re-read it.
@@ -723,7 +723,658 @@
     }
   }
 
-  /* 10b. Activity: a year of GitHub days, one lane per weekday ------------------- */
+  // Featured projects: lanes fill in order as you scroll, and each one explains itself.
+  function setupFlow(flow) {
+    const buttons = $$('button', flow), out = $('.flow__out', flow);
+    function select(btn) {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const text = btn.dataset.note;
+      gsap.killTweensOf(out);
+      if (REDUCED || !window.TextPlugin) out.textContent = text;
+      else gsap.fromTo(out, { text: '' }, { text, duration: Math.min(0.9, text.length * 0.012), ease: 'none' });
+    }
+    buttons.forEach((b) => {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => select(b));
+      if (FINE) b.addEventListener('pointerenter', () => select(b));
+    });
+    if (REDUCED) return;
+    gsap.from($$('i', flow), {
+      scaleX: 0, ease: 'none', stagger: 0.7, duration: 1,
+      scrollTrigger: { trigger: flow, start: 'top 72%', end: 'bottom 62%', scrub: 0.4 },
+    });
+  }
+
+  /* 10b. Design ----------------------------------------------------------- */
+  // Expertise rows: a request runs through each decision, and again on hover.
+  function setupKnow() {
+    if (REDUCED) return;
+    $$('.know li').forEach((li) => {
+      const run = gsap.timeline({ paused: true })
+        .fromTo($$('.know__chain i', li), { '--run': 0 }, { '--run': 1, duration: 0.7, stagger: 0.45, ease: 'power2.inOut' }, 0.15);
+      gsap.timeline({ scrollTrigger: { trigger: li, start: 'top 86%', once: true } })
+        .from([li.children[0], li.children[1]], { autoAlpha: 0, y: 30, stagger: 0.1, duration: 0.9 })
+        .from($$('.know__chain span', li), { autoAlpha: 0, x: -14, stagger: 0.12, duration: 0.6 }, 0.2)
+        .call(() => run.play(0), null, 0.4);
+      if (FINE) li.addEventListener('pointerenter', () => { if (!run.isActive()) run.play(0); });
+    });
+  }
+
+  // Design board: place parts into an architecture, then send a request through it.
+  const icon = (k) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${k}"></use></svg>`;
+
+  function setupLab(lab) {
+    const data = window[lab.dataset.set];
+    if (!data) { lab.hidden = true; return; }
+    const { parts, problems } = data;
+    const START = data.start || 'Put a part in each empty place, then send a request.';
+    const READY = data.ready || 'Every place is filled. Send a request.';
+    const list = $('.lab__list', lab), map = $('.lab__map', lab), tray = $('.lab__tray', lab);
+    const say = $('[data-lab="say"]', lab), runBtn = $('[data-lab="run"]', lab), nextBtn = $('[data-lab="next"]', lab), count = $('[data-lab="count"]', lab);
+    const solved = new Set();
+    let at = 0, p, placed = {}, picked = null, runs = 0, running = null, flow = null, nodes = {}, svg;
+
+    const isSlot = (k) => p.n[k][0][0] === '?';
+    const wants = (k) => p.n[k][0].slice(1).split('|');
+    const slots = () => Object.keys(p.n).filter(isSlot);
+
+    list.innerHTML = problems.map((q, i) => `<li><button type="button" data-i="${i}">${icon(q.icon)}<span>${q.name}</span></button></li>`).join('');
+
+    function progress() {
+      $$('button', list).forEach((b, i) => {
+        b.classList.toggle('is-solved', solved.has(i));
+        b.setAttribute('aria-pressed', String(i === at));
+        b.setAttribute('aria-label', `${problems[i].name}${solved.has(i) ? ', solved' : ''}`);
+      });
+      count.textContent = `${solved.size} of ${problems.length} solved`;
+    }
+
+    function stop() {
+      running?.kill(); running = null;
+      flow?.kill(); flow = null;
+      $$('.pk', svg || lab).forEach((x) => x.remove());
+      Object.values(nodes).forEach((n) => n.classList.remove('is-ok', 'is-broken'));
+      lab.classList.remove('is-won');
+      runBtn.setAttribute('aria-disabled', 'false');
+    }
+
+    function open(i) {
+      stop();
+      at = i; p = problems[i]; placed = {}; picked = null; runs = 0;
+      $('[data-lab="name"]', lab).textContent = p.name;
+      $('[data-lab="ask"]', lab).textContent = p.ask;
+      const cols = Math.max(...Object.values(p.n).map((n) => n[1])) + 1;
+      map.style.setProperty('--cols', cols);
+      map.innerHTML = '<svg class="lab__wires" aria-hidden="true"></svg>';
+      svg = map.firstElementChild;
+      nodes = {};
+      Object.entries(p.n).forEach(([k, [c, x, y, name]]) => {
+        const el = document.createElement(isSlot(k) ? 'button' : 'div');
+        el.className = 'node' + (isSlot(k) ? ' node--slot' : '');
+        if (isSlot(k)) { el.type = 'button'; el.dataset.slot = k; } else el.innerHTML = `${icon(c)}<b>${name || parts[c]}</b>`;
+        el.style.setProperty('--x', (x + 0.5) / cols);
+        el.style.setProperty('--y', (y + 0.5) / 3);
+        map.append(el);
+        nodes[k] = el;
+      });
+      // The right parts and the decoys, in a fixed order that gives nothing away.
+      const items = [...new Set([...slots().map((k) => wants(k)[0]), ...p.tray])].sort((a, b) => parts[a].localeCompare(parts[b]));
+      tray.innerHTML = items.map((k) => `<button type="button" data-part="${k}">${icon(k)}<span>${parts[k]}</span></button>`).join('');
+      say.textContent = START;
+      nextBtn.hidden = true;
+      paint(); progress(); wires();
+      const tab = $$('li', list)[i]; // on phones the list is a strip
+      list.scrollLeft = tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+      if (!REDUCED) gsap.from(Object.values(nodes), { autoAlpha: 0, scale: 0.9, stagger: 0.05, duration: 0.5, clearProps: 'scale,opacity,visibility' });
+    }
+
+    function paint() {
+      slots().forEach((k) => {
+        const c = placed[k], need = p.n[k][3], el = nodes[k];
+        el.innerHTML = `<small>${need}</small>${c ? icon(c) : '<i class="node__hole"></i>'}<b>${c ? parts[c] : 'Empty'}</b>`;
+        el.classList.toggle('is-filled', !!c);
+        el.classList.toggle('is-target', !c && picked !== null);
+        el.setAttribute('aria-label', `${need}: ${c ? parts[c] + '. Remove' : 'empty'}`);
+      });
+      const used = Object.values(placed);
+      $$('button', tray).forEach((b) => {
+        b.classList.toggle('is-used', used.includes(b.dataset.part));
+        b.setAttribute('aria-pressed', String(picked === b.dataset.part));
+      });
+    }
+    function put(k, c) {
+      stop();
+      nextBtn.hidden = true;
+      Object.keys(placed).forEach((o) => { if (placed[o] === c) delete placed[o]; });
+      placed[k] = c; picked = null;
+      paint();
+      if (!REDUCED) gsap.fromTo(nodes[k], { scale: 1.08 }, { scale: 1, duration: 0.45, ease: 'back.out(3)', clearProps: 'scale' });
+      const left = slots().filter((s) => !placed[s]).length;
+      say.textContent = left ? `${parts[c]} placed. ${left} to go.` : READY;
+    }
+
+    /* Wires follow the nodes, on both the wide and the tall layout. */
+    const centre = (k) => { const n = nodes[k]; return [n.offsetLeft, n.offsetTop]; };
+    function wires() {
+      if (!svg) return;
+      svg.setAttribute('viewBox', `0 0 ${map.clientWidth} ${map.clientHeight}`);
+      $$('line', svg).forEach((l) => l.remove());
+      svg.insertAdjacentHTML('afterbegin', p.e.map((e) => {
+        const [a, b] = e.split('-'), [x1, y1] = centre(a), [x2, y2] = centre(b);
+        return `<line data-e="${e}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+      }).join(''));
+    }
+    function packet(e, tl, when, dur = 0.5) {
+      const [a, b] = e.split('-'), [x1, y1] = centre(a), [x2, y2] = centre(b);
+      for (let i = 0; i < 4; i++) {
+        const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        r.setAttribute('class', 'pk'); r.setAttribute('width', 9); r.setAttribute('height', 9); r.setAttribute('x', -4.5); r.setAttribute('y', -4.5);
+        svg.append(r);
+        gsap.set(r, { x: x1, y: y1, autoAlpha: 0 });
+        tl.to(r, { autoAlpha: 1, duration: 0.05 }, when + i * 0.09)
+          .to(r, { x: x2, y: y2, duration: dur, ease: 'power1.inOut' }, when + i * 0.09)
+          .to(r, { autoAlpha: 0, duration: 0.1 }, when + i * 0.09 + dur);
+      }
+    }
+    const good = (k) => !isSlot(k) || wants(k).includes(placed[k]);
+
+    function won() {
+      const first = !solved.has(at);
+      solved.add(at);
+      lab.classList.add('is-won');
+      runBtn.setAttribute('aria-disabled', 'false');
+      say.innerHTML = `<b>${runs === 1 ? 'It holds, first try.' : `It holds, after ${runs} runs.`}</b> ${p.win}`;
+      const all = solved.size === problems.length;
+      $('span', nextBtn).textContent = all ? 'Start again' : 'Next problem';
+      nextBtn.hidden = false;
+      progress();
+      if (first && !REDUCED) gsap.fromTo($$('button', list)[at], { backgroundColor: COLOR.accent }, { backgroundColor: 'rgba(0,0,0,0)', duration: 1, clearProps: 'backgroundColor' });
+      if (!REDUCED) traffic();
+    }
+    // Traffic keeps flowing for as long as the design is on screen.
+    function traffic() {
+      flow = gsap.timeline({ repeat: -1 });
+      p.e.forEach((e, i) => packet(e, flow, i * 0.22, 0.7));
+    }
+    function broke(k) {
+      nodes[k].classList.add('is-broken');
+      runBtn.setAttribute('aria-disabled', 'false');
+      const c = placed[k];
+      say.innerHTML = `<b>${c ? `${parts[c]} ${data.misfit || 'cannot do that job.'}` : 'Nothing is there.'}</b> ${p.n[k][4]}`;
+      if (REDUCED) return;
+      const [x, y] = centre(k);
+      $$('.pk', svg).slice(-4).forEach((r, i) => {
+        r.classList.add('is-lost');
+        gsap.timeline().set(r, { x, y, autoAlpha: 1 }).to(r, { x: x + (i - 1.5) * 34, y: y + 120, rotation: 120, autoAlpha: 0, duration: 0.9, ease: 'power2.in' });
+      });
+      gsap.fromTo(nodes[k], { x: -8 }, { x: 0, duration: 0.6, ease: 'elastic.out(1.2, 0.25)', clearProps: 'x' });
+    }
+    function run() {
+      if (runBtn.getAttribute('aria-disabled') === 'true') return;
+      stop();
+      runs++;
+      nextBtn.hidden = true;
+      const bad = p.e.findIndex((e) => e.split('-').some((k) => !good(k)));
+      if (REDUCED) {
+        if (bad < 0) { Object.values(nodes).forEach((n) => n.classList.add('is-ok')); won(); } else broke(p.e[bad].split('-').find((k) => !good(k)));
+        return;
+      }
+      runBtn.setAttribute('aria-disabled', 'true');
+      say.textContent = data.running || 'Sending a request.';
+      running = gsap.timeline();
+      let t = 0;
+      const steps = bad < 0 ? p.e : p.e.slice(0, bad + 1);
+      steps.forEach((e, i) => {
+        const [a, b] = e.split('-');
+        if (!good(a)) { running.call(broke, [a], t + 0.2); return; } // the first place can be the weak one
+        running.call(() => nodes[a].classList.add('is-ok'), null, t);
+        packet(e, running, t);
+        t += 0.62;
+        if (good(b)) running.call(() => nodes[b].classList.add('is-ok'), null, t);
+        else running.call(broke, [b], t);
+      });
+      if (bad < 0) running.call(won, null, t + 0.25);
+    }
+
+    /* Input: click or tap to place; drag as well with a mouse. */
+    list.addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
+    let dragged = false;
+    tray.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-part]');
+      if (!b || dragged) return;
+      const c = b.dataset.part, holder = Object.keys(placed).find((k) => placed[k] === c);
+      if (holder) { stop(); nextBtn.hidden = true; delete placed[holder]; picked = null; say.textContent = `${parts[c]} taken out.`; paint(); return; }
+      picked = picked === c ? null : c;
+      say.textContent = picked ? `Now choose where ${parts[c]} goes.` : START;
+      paint();
+    });
+    map.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-slot]');
+      if (!b) return;
+      const k = b.dataset.slot;
+      if (picked) { put(k, picked); return; }
+      if (placed[k]) { stop(); nextBtn.hidden = true; say.textContent = `${parts[placed[k]]} taken out.`; delete placed[k]; paint(); return; }
+      say.textContent = `This place has to: ${p.n[k][3].toLowerCase()}. Choose a part below.`;
+    });
+    if (FINE) {
+      let from = null, ghost = null, over = null;
+      tray.addEventListener('pointerdown', (e) => {
+        const b = e.target.closest('[data-part]');
+        dragged = false;
+        if (b && e.button === 0) from = { c: b.dataset.part, x: e.clientX, y: e.clientY, b };
+      });
+      addEventListener('pointermove', (e) => {
+        if (!from) return;
+        if (!ghost) {
+          if (Math.hypot(e.clientX - from.x, e.clientY - from.y) < 7) return;
+          dragged = true;
+          ghost = from.b.cloneNode(true);
+          ghost.className = 'lab__ghost';
+          ghost.removeAttribute('data-part');
+          document.body.append(ghost);
+        }
+        ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+        const s = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-slot]');
+        if (s && !map.contains(s)) return; // the other board's places
+        if (s !== over) { over?.classList.remove('is-over'); over = s; over?.classList.add('is-over'); }
+      });
+      const drop = () => {
+        if (!from) return;
+        if (ghost && over) put(over.dataset.slot, from.c);
+        over?.classList.remove('is-over');
+        ghost?.remove();
+        from = ghost = over = null;
+        setTimeout(() => { dragged = false; }, 0);
+      };
+      addEventListener('pointerup', drop);
+      addEventListener('pointercancel', drop);
+    }
+    runBtn.addEventListener('click', run);
+    $('[data-lab="clear"]', lab).addEventListener('click', () => open(at));
+    nextBtn.addEventListener('click', () => {
+      if (solved.size === problems.length) solved.clear();
+      let n = (at + 1) % problems.length;
+      while (solved.has(n)) n = (n + 1) % problems.length;
+      open(n);
+    });
+
+    open(0);
+    // Packets hold pixel positions, so a resize starts whatever was moving again.
+    new ResizeObserver(() => {
+      if (running?.isActive()) { stop(); wires(); runs--; run(); return; }
+      const looping = !!flow;
+      if (looping) stop();
+      wires();
+      if (looping) {
+        lab.classList.add('is-won');
+        Object.values(nodes).forEach((n) => n.classList.add('is-ok'));
+        traffic();
+      }
+    }).observe(map);
+    ScrollTrigger.create({ trigger: lab, start: 'top bottom', end: 'bottom top', onToggle: (s) => { if (s.isActive) flow?.play(); else flow?.pause(); } });
+  }
+
+  // Launch day, the rules. No drawing here: requests arrive, wait, are served or give up.
+  const LAUNCH = {
+    end: 62,
+    patience: 3.2,
+    parts: {
+      api: { cost: 25, max: 6 }, cache: { cost: 45, max: 1 }, replica: { cost: 40, max: 3 },
+      queue: { cost: 40, max: 1 }, key: { cost: 30, max: 1 }, shed: { cost: 0, max: 1, cooldown: 16 },
+    },
+    phases: [
+      { at: 0, name: 'Doors open', tip: 'A trickle. Build before you need it.', rate: 4, writes: 0.2, dup: 0 },
+      { at: 11, name: 'The launch post goes live', tip: 'Readers flood in.', rate: 11, writes: 0.1, dup: 0 },
+      { at: 24, name: 'Everyone saves at once', tip: 'Half of the traffic is writes.', rate: 13, writes: 0.5, dup: 0 },
+      { at: 37, name: 'Retry storm', tip: 'Impatient clients send everything twice.', rate: 15, writes: 0.3, dup: 24 },
+      { at: 49, name: 'A server dies at peak', tip: 'Less capacity, most traffic. Hold on.', rate: 24, writes: 0.3, dup: 6 },
+    ],
+  };
+
+  function launchSim(rand = Math.random) {
+    const s = {
+      t: 0, money: 60, health: 100, served: 0, failed: 0, over: '', phase: -1, reqs: [], out: [],
+      api: [{ r: null, left: 0 }], db: [{ r: null, left: 0 }], own: { api: 1, cache: 0, replica: 0, queue: 0, key: 0 },
+      backlog: 0, hit: 0, shedFor: 0, shedIn: 0, waits: [], worst: {}, events: [],
+    };
+    let due = 0, dupDue = 0, draining = 0;
+    const emit = (type, r) => s.events.push({ type, r });
+    function finish(r, ok) {
+      r.stage = ok ? 'done' : 'fail'; r.endAt = s.t;
+      s.out.push(r);
+      if (ok) {
+        if (!r.dup) { s.served++; s.money += 0.8; }
+        s.waits.push(s.t - r.born); if (s.waits.length > 120) s.waits.shift();
+      } else {
+        s.failed++;
+        s.worst[s.phase] = (s.worst[s.phase] || 0) + 1;
+        s.health -= r.dup ? 0.4 : 1.2;
+        s.lastFail = s.t;
+      }
+      emit(ok ? 'done' : 'fail', r);
+    }
+    function add(type, dup) {
+      s.reqs.push({ type, dup, born: s.t, stage: 'in', left: 0.7, seed: rand() });
+    }
+    s.price = (k) => LAUNCH.parts[k].cost;
+    s.can = (k) => !s.over && (k === 'shed' ? s.shedIn <= 0 : s.money >= s.price(k) && s.own[k] < LAUNCH.parts[k].max);
+    s.buy = (k) => {
+      if (!s.can(k)) return false;
+      if (k === 'shed') { s.shedFor = 3; s.shedIn = LAUNCH.parts.shed.cooldown; return true; }
+      s.money -= s.price(k); s.own[k]++;
+      if (k === 'api') s.api.push({ r: null, left: 0 });
+      if (k === 'replica') s.db.push({ r: null, left: 0, replica: true });
+      return true;
+    };
+    s.waiting = (stage) => s.reqs.reduce((n, r) => n + (r.stage === stage), 0);
+    s.p95 = () => { const w = [...s.waits].sort((a, b) => a - b); return w.length ? w[Math.floor(w.length * 0.95)] * 1000 : 0; };
+
+    s.step = (dt) => {
+      if (s.over) return;
+      s.t += dt;
+      const P = LAUNCH.phases;
+      let ph = 0;
+      while (ph + 1 < P.length && s.t >= P[ph + 1].at) ph++;
+      if (ph !== s.phase) {
+        s.phase = ph; emit('phase');
+        if (ph === 4 && s.api.length > 1) { // a server dies, with whatever it was doing
+          const dead = s.api.pop(); s.own.api--;
+          if (dead.r) { s.reqs.splice(s.reqs.indexOf(dead.r), 1); finish(dead.r, false); }
+          emit('dead');
+        }
+      }
+      // Arrivals ramp over two seconds, so a spike can be seen coming.
+      const ramp = Math.min(1, (s.t - P[ph].at) / 2), prev = P[Math.max(0, ph - 1)];
+      const mix = (k) => prev[k] + (P[ph][k] - prev[k]) * ramp;
+      s.shedFor = Math.max(0, s.shedFor - dt); s.shedIn = Math.max(0, s.shedIn - dt);
+      due += mix('rate') * (s.shedFor > 0 ? 0.4 : 1) * dt;
+      dupDue += mix('dup') * (s.shedFor > 0 ? 0.4 : 1) * dt;
+      while (due >= 1) { due--; add(rand() < mix('writes') ? 'write' : 'read', false); }
+      while (dupDue >= 1) { dupDue--; add('write', true); }
+      if (s.own.cache) s.hit = Math.min(0.75, s.hit + dt * 0.15); // a cold cache warms up
+
+      const take = (list, ok) => { const i = list.findIndex(ok); return i < 0 ? null : list[i]; };
+      s.reqs.forEach((r) => {
+        if (r.stage !== 'in') return;
+        r.left -= dt;
+        if (r.left > 0) return;
+        if (r.dup && s.own.key) { r.stage = 'gone'; return; }
+        r.stage = 'qApi';
+      });
+      s.api.forEach((v) => {
+        if (v.r) {
+          v.left -= dt; if (v.left > 0) return;
+          const r = v.r; v.r = null;
+          if (r.type === 'read' && rand() < s.hit) { r.via = 'cache'; r.stage = 'ok'; }
+          else if (r.type === 'write' && s.own.queue) { r.via = 'queue'; r.stage = 'ok'; s.backlog++; }
+          else r.stage = 'qDb';
+        }
+        const n = take(s.reqs, (r) => r.stage === 'qApi');
+        if (n) { n.stage = 'api'; v.r = n; v.left = v.total = 0.2; }
+      });
+      s.db.forEach((v) => {
+        if (v.r) { v.left -= dt; if (v.left > 0) return; v.r.stage = 'ok'; v.r = null; }
+        const n = take(s.reqs, (r) => r.stage === 'qDb' && (!v.replica || r.type === 'read'));
+        if (n) { n.stage = 'db'; v.r = n; v.left = v.total = n.type === 'read' ? 0.15 : 0.32; }
+      });
+      if (s.backlog > 0 && !s.db[0].r) { draining += dt; if (draining > 0.07) { draining = 0; s.backlog--; } }
+      const keep = [];
+      s.reqs.forEach((r) => {
+        if (r.stage === 'ok') finish(r, true);
+        else if (r.stage === 'gone') { r.endAt = s.t; s.out.push(r); emit('gone', r); }
+        else if ((r.stage === 'qApi' || r.stage === 'qDb') && s.t - r.born > LAUNCH.patience) finish(r, false);
+        else keep.push(r);
+      });
+      s.reqs = keep;
+      s.out = s.out.filter((r) => s.t - r.endAt < 0.9);
+      if (s.t - (s.lastFail ?? -9) > 1) s.health = Math.min(100, s.health + 1.2 * dt);
+      if (s.health <= 0) { s.health = 0; s.over = 'lost'; emit('over'); } else if (s.t >= LAUNCH.end) { s.over = 'won'; emit('over'); }
+    };
+    return s;
+  }
+
+  // Launch day, the screen: draws the rules above and takes the player's orders.
+  function setupLaunch() {
+    const game = $('.launch'), board = $('.launch__board'), canvas = $('canvas', board), ctx = canvas.getContext('2d');
+    const el = (k) => $(`[data-l="${k}"]`, game);
+    const buttons = $$('[data-buy]', game), marks = $$('.launch__track li', game), cover = el('cover'), banner = el('banner');
+    const BUILD = ['api', 'cache', 'api', 'queue', 'key', 'api', 'api', 'api', 'replica'];
+    const SAID = {
+      api: 'Another API server. More requests served at once.',
+      cache: 'A cold cache. It answers more reads as it warms.',
+      replica: 'A read replica. Writes still go to the primary.',
+      queue: 'Writes are accepted at once and stored when the database has room.',
+      key: 'Idempotency keys. A repeat is recognized at the door.',
+      shed: 'Shedding load for three seconds. Some traffic is turned away so the rest gets served.',
+    };
+    const REVIEW = [
+      null,
+      { skill: 'Caching and read scaling', text: 'At XYPT, Redis caching and redesigned MongoDB indexes cut API latency 30%.', to: 'experience', name: 'XYPT Media' },
+      { skill: 'Queues for writes', text: 'Effiq moves answers and events off the request path the same way.', to: 'effiq', name: 'Effiq' },
+      { skill: 'Idempotency', text: 'Payment workflows at XYPT and orders in Trading System refuse repeats with it.', to: 'trading', name: 'Trading System' },
+      { skill: 'Designing for failure', text: 'At XYPT, safeguards clear users from the queue when provisioning fails.', to: 'experience', name: 'XYPT Media' },
+    ];
+    let sim = launchSim(), mode = 'idle', plan = 0, visible = false, last = 0, hudAt = 0, shownHealth = 100, best = null;
+    let W = 0, H = 0;
+
+    /* Drawing */
+    function size() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    const geo = () => {
+      const small = W < 640, dot = small ? 6 : 9;
+      return { small, dot, gap: dot + 3, bw: small ? 30 : 64, api: W * (small ? 0.36 : 0.38), cache: W * 0.58, db: W * (small ? 0.84 : 0.8), mid: H * 0.46, span: H * 0.72 };
+    };
+    function blocks(list, x, g) {
+      const n = list.length, h = Math.min(g.small ? 34 : 46, g.span / n - 6);
+      return list.map((v, i) => ({ v, x: x - g.bw / 2, y: g.mid + (i - n / 2) * (h + 6) + 3, w: g.bw, h }));
+    }
+    function place(g, dt) {
+      const apiB = blocks(sim.api, g.api, g), dbB = blocks(sim.db, g.db, g);
+      const queued = { qApi: 0, qDb: 0 }, rows = Math.max(4, Math.floor(g.span / g.gap));
+      const k = 1 - Math.exp(-13 * dt);
+      const go = (r, x, y) => {
+        if (r.x === undefined) { r.x = x; r.y = y; return; }
+        r.x += (x - r.x) * k; r.y += (y - r.y) * k;
+      };
+      sim.reqs.forEach((r) => {
+        const lane = g.mid + (Math.floor(r.seed * rows) - rows / 2 + 0.5) * g.gap;
+        if (r.stage === 'in') { r.x = -10 + (1 - r.left / 0.7) * (g.api - g.bw / 2 - 20); r.y = lane; return; }
+        if (r.stage === 'qApi' || r.stage === 'qDb') {
+          const i = queued[r.stage]++, at = r.stage === 'qApi' ? g.api : g.db;
+          const col = Math.floor(i / rows), row = i % rows;
+          // Fill from the middle outwards, so a short queue sits by the gate.
+          const off = (row % 2 ? 1 : -1) * Math.ceil(row / 2);
+          go(r, at - g.bw / 2 - 12 - col * g.gap, g.mid + off * g.gap);
+          return;
+        }
+        const b = [...apiB, ...dbB].find((q) => q.v.r === r);
+        if (b) go(r, b.x + b.w / 2, b.y + b.h / 2);
+      });
+      sim.out.forEach((r) => {
+        const age = sim.t - r.endAt;
+        if (r.x === undefined) return;
+        if (r.stage === 'fail') { r.y += (60 + age * 420) * dt; r.x -= 14 * dt; }
+        else if (r.via === 'queue') go(r, g.cache, H * 0.9);
+        else if (r.via === 'cache') { if (age < 0.16) go(r, g.cache, r.y); else { r.x += W * 1.1 * dt; r.y -= H * 0.5 * dt; } }
+        else if (r.stage === 'done') r.x += W * 0.9 * dt;
+      });
+      return { apiB, dbB };
+    }
+    function dotAt(r, g, alpha, scale = 1) {
+      if (r.x === undefined) return;
+      const d = g.dot * scale;
+      ctx.globalAlpha = alpha;
+      if (r.dup) { ctx.strokeStyle = '#8a8a8a'; ctx.lineWidth = 1.5; ctx.strokeRect(r.x - d / 2 + 1, r.y - d / 2 + 1, d - 2, d - 2); } else {
+        ctx.fillStyle = r.type === 'read' ? COLOR.accent : COLOR.fg;
+        ctx.fillRect(r.x - d / 2, r.y - d / 2, d, d);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function draw(dt) {
+      const g = geo();
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#1c1c1c';
+      for (let y = g.mid - g.span / 2; y <= g.mid + g.span / 2; y += g.gap * 2) ctx.fillRect(0, y, W, 1);
+      const { apiB, dbB } = place(g, dt);
+      ctx.font = `400 ${g.small ? 10 : 12}px "Martian Mono", monospace`;
+      ctx.textAlign = 'center';
+      const label = (t, x, y, c = '#999') => { ctx.fillStyle = c; ctx.fillText(t, x, y); };
+      const foot = H - 12;
+      const station = (bs, x, name, wait) => {
+        bs.forEach((b) => {
+          ctx.fillStyle = '#262626'; ctx.fillRect(b.x, b.y, b.w, b.h);
+          if (b.v.r) { ctx.fillStyle = '#1d5c3a'; ctx.fillRect(b.x, b.y, b.w * clamp(0, 1, 1 - b.v.left / b.v.total), b.h); }
+          ctx.strokeStyle = b.v.replica ? '#5a5a5a' : '#8a8a8a'; ctx.lineWidth = 1;
+          ctx.setLineDash(b.v.replica ? [4, 3] : []); ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1); ctx.setLineDash([]);
+        });
+        label(wait > 6 ? `${name} +${wait}` : name, x, foot, wait > 6 ? COLOR.fg : '#999');
+      };
+      if (sim.own.cache) {
+        ctx.fillStyle = '#1d5c3a'; ctx.fillRect(g.cache - 3, g.mid - g.span / 2, 6, g.span);
+        ctx.fillStyle = COLOR.accent; const h = g.span * (sim.hit / 0.75); ctx.fillRect(g.cache - 3, g.mid + g.span / 2 - h, 6, h);
+      }
+      if (sim.own.queue) {
+        const n = Math.min(g.small ? 8 : 16, Math.ceil(sim.backlog / 3));
+        for (let i = 0; i < n; i++) { ctx.fillStyle = COLOR.fg; ctx.fillRect(g.cache + (i - n / 2) * 7, H * 0.9 - 4, 5, 9); }
+      }
+      if (sim.own.cache || sim.own.queue) label([sim.own.cache ? 'Cache' : '', sim.own.queue ? `Queue ${sim.backlog}` : ''].filter(Boolean).join(g.small ? '/' : ', '), g.cache, foot);
+      if (sim.own.key) { ctx.strokeStyle = COLOR.accent; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(g.api - g.bw / 2 - 26, g.mid - g.span / 2); ctx.lineTo(g.api - g.bw / 2 - 26, g.mid + g.span / 2); ctx.stroke(); }
+      station(apiB, g.api, 'API', sim.waiting('qApi'));
+      station(dbB, g.db, 'Database', sim.waiting('qDb'));
+      sim.reqs.forEach((r) => {
+        const late = (sim.t - r.born) / LAUNCH.patience;
+        dotAt(r, g, late > 0.65 ? 0.45 + 0.55 * Math.abs(Math.sin(sim.t * 14)) : 1);
+      });
+      sim.out.forEach((r) => { const age = sim.t - r.endAt; dotAt(r, g, Math.max(0, 1 - age / 0.8), r.stage === 'gone' ? Math.max(0, 1 - age * 2) : 1); });
+      if (sim.shedFor > 0) { ctx.fillStyle = 'rgba(245,245,245,.16)'; ctx.fillRect(0, 0, W * 0.05, H); }
+    }
+
+    /* Panel */
+    const clock = (t) => { const n = Math.max(0, Math.ceil(t)); return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`; };
+    function hud() {
+      el('money').textContent = Math.floor(sim.money);
+      el('served').textContent = fmt(sim.served);
+      el('p95').textContent = `${fmt(sim.p95())} ms`;
+      el('time').textContent = clock(LAUNCH.end - sim.t);
+      shownHealth = sim.health;
+      const h = el('health');
+      h.textContent = Math.ceil(shownHealth) + '%';
+      // Wide means waiting, here too: the number spreads as the system struggles.
+      h.style.fontStretch = 62 + (100 - shownHealth) * 0.63 + '%';
+      game.classList.toggle('is-hurt', shownHealth < 60);
+      const next = LAUNCH.phases[Math.max(0, sim.phase) + 1], left = next ? next.at - sim.t : 0;
+      el('next').textContent = next ? `Next: ${next.name}, in ${Math.ceil(left)} s` : 'Last stretch';
+      marks.forEach((m, i) => {
+        const a = LAUNCH.phases[i].at, b = LAUNCH.phases[i + 1]?.at ?? LAUNCH.end;
+        m.style.setProperty('--run', clamp(0, 1, (sim.t - a) / (b - a)));
+      });
+      buttons.forEach((b) => {
+        const k = b.dataset.buy, can = mode === 'play' && sim.can(k), max = LAUNCH.parts[k].max;
+        b.setAttribute('aria-disabled', String(!can));
+        const own = $('em', b);
+        own.textContent = k === 'shed' ? (sim.shedIn > 0 ? `${Math.ceil(sim.shedIn)} s` : 'Ready')
+          : max === 1 ? (sim.own[k] ? 'Built' : '') : `${sim.own[k]} of ${max}`;
+        b.classList.toggle('is-built', max === 1 && k !== 'shed' && !!sim.own[k]);
+      });
+    }
+    function shout(title, tip) {
+      banner.innerHTML = `<b>${title}</b><span>${tip}</span>`;
+      gsap.killTweensOf(banner);
+      if (REDUCED) { gsap.set(banner, { autoAlpha: 1 }); gsap.to(banner, { autoAlpha: 0, duration: 0, delay: 3 }); return; }
+      gsap.timeline({ overwrite: true })
+        .fromTo(banner, { autoAlpha: 1, clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'expo.out' })
+        .to(banner, { autoAlpha: 0, duration: 0.4 }, 2.8);
+    }
+    function shake(n) { if (!REDUCED) gsap.fromTo(canvas, { x: -n }, { x: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.25)', overwrite: true }); }
+
+    function buy(b) {
+      const k = b.dataset.buy, say = el('say');
+      if (mode !== 'play') return;
+      if (!sim.buy(k)) {
+        say.textContent = k === 'shed' ? 'Still recovering from the last time.'
+          : sim.own[k] >= LAUNCH.parts[k].max ? 'You have all of those you can use.' : `Not enough credits yet. It costs ${sim.price(k)}.`;
+        return;
+      }
+      say.textContent = SAID[k];
+      if (!REDUCED) gsap.fromTo(b, { backgroundColor: COLOR.accent, color: COLOR.bg }, { backgroundColor: 'rgba(0,0,0,0)', color: COLOR.fg, duration: 0.7, clearProps: 'backgroundColor,color' });
+      hud();
+    }
+
+    function start() {
+      sim = launchSim(); mode = 'play'; last = 0;
+      game.classList.add('is-live');
+      cover.hidden = true; el('review').hidden = true;
+      el('say').textContent = 'You have 60 credits and earn more with every request you serve.';
+      hud();
+      buttons[0].focus({ preventScroll: true });
+      // Bring the board and the parts into view together.
+      const fits = game.offsetHeight <= innerHeight, at = fits ? game : board;
+      const r = at.getBoundingClientRect(), top = fits ? Math.min(84, innerHeight - r.height - 8) : 12; // 84 clears the header
+      if (smoother) smoother.scrollTo(at, true, `top ${Math.round(top)}px`);
+      else scrollTo({ top: scrollY + r.top - top, behavior: REDUCED ? 'auto' : 'smooth' });
+    }
+    function finish() {
+      mode = 'end';
+      game.classList.remove('is-live');
+      const won = sim.over === 'won', up = Math.ceil(sim.health);
+      if (won) best = Math.max(best ?? 0, up);
+      el('title').textContent = won ? (up >= 98 ? 'Flawless launch.' : 'You held launch day.') : `Outage at ${clock(sim.t)}.`;
+      el('lede').textContent = won
+        ? `${up}% uptime, ${fmt(sim.served)} requests served, ${fmt(sim.failed)} lost.${best > up ? ` Your best this visit is ${best}%.` : ''}`
+        : `${fmt(sim.served)} requests served before it went down, during “${LAUNCH.phases[sim.phase].name}”.`;
+      $('span', el('go')).textContent = 'Play again';
+      el('review').innerHTML = REVIEW.map((r, i) => {
+        if (!r || i > sim.phase) return '';
+        const lost = sim.worst[i] || 0;
+        return `<li class="${lost ? 'is-lost' : ''}"><b>${LAUNCH.phases[i].name}</b><em>${lost ? `${lost} lost` : 'Held'}</em><p><strong>${r.skill}.</strong> ${r.text} <a href="#${r.to}">${r.name}</a></p></li>`;
+      }).join('');
+      el('review').hidden = !el('review').innerHTML;
+      el('say').textContent = won ? 'Traffic is back to normal.' : 'Look at what broke first, then try a different order.';
+      cover.hidden = false;
+      if (!REDUCED) gsap.from(cover.children, { y: 26, autoAlpha: 0, stagger: 0.08, duration: 0.7 });
+      el('go').focus({ preventScroll: true });
+      hud();
+      ScrollTrigger.refresh();
+    }
+
+    function tick(time) {
+      if (!visible || document.hidden) { last = 0; return; }
+      const dt = last ? Math.min(0.05, time - last) : 0.016;
+      last = time;
+      if (mode === 'idle') { // it plays itself behind the cover until someone takes over
+        if (plan < BUILD.length && sim.buy(BUILD[plan])) plan++;
+        if (sim.over) { sim = launchSim(); plan = 0; }
+      }
+      if (mode !== 'end') sim.step(dt);
+      sim.events.splice(0).forEach((e) => {
+        if (mode !== 'play') return;
+        if (e.type === 'phase') shout(LAUNCH.phases[sim.phase].name, LAUNCH.phases[sim.phase].tip);
+        if (e.type === 'dead') shake(14);
+        if (e.type === 'over') finish();
+      });
+      draw(dt);
+      if (mode === 'play' && time - hudAt > 0.1) { hudAt = time; hud(); }
+    }
+
+    buttons.forEach((b) => b.addEventListener('click', () => buy(b)));
+    el('go').addEventListener('click', start);
+    addEventListener('keydown', (e) => {
+      if (mode !== 'play' || !visible || e.metaKey || e.ctrlKey || e.altKey) return;
+      const b = buttons[+e.key - 1];
+      if (b) { e.preventDefault(); buy(b); }
+    });
+    size(); hud(); draw(0);
+    new ResizeObserver(() => { size(); draw(0); }).observe(canvas);
+    ScrollTrigger.create({ trigger: game, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; } });
+    gsap.ticker.add((t) => { if (!REDUCED || mode !== 'idle') tick(t); });
+  }
+
+  /* 10c. Activity: a year of GitHub days, one lane per weekday ------------------- */
   function setupActivity() {
     const src = $('#activity-data'), plot = $('.year__plot');
     if (!src || !plot) return;
@@ -866,12 +1517,17 @@
     $$('[data-reveal]').forEach(reveal);
     stretchIn('#effiq', '62%', '118%');
     stretchIn('#mentora');
-    stretchIn('#campus');
+    ['#trading', '#campus', '#paisuvo', '#glitch9'].forEach((id) => stretchIn(id));
     setupEffiq();
     setupMentora();
     setupCampus();
+    $$('[data-flow]').forEach(setupFlow);
     maskLines('.hire span');
-    $$('.case__body').forEach((el) => !REDUCED && gsap.from(el.children, { opacity: 0, y: 40, stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+    $$('.case__body, .spec').forEach((el) => !REDUCED && gsap.from(el.children, { opacity: 0, y: 40, stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+    $$('.design [data-lines]').forEach(maskLines);
+    setupKnow();
+    $$('.lab').forEach(setupLab);
+    setupLaunch();
     $$('.activity [data-lines]').forEach(maskLines);
     setupActivity();
     $$('.answers [data-lines]').forEach(maskLines);

@@ -36,12 +36,22 @@ measure it again. Then I work out what happens when it fails. **(confirm: engine
 | Change without a release | Murch bullet 3 |
 | Shipped, then supported | Murch bullet 4 |
 
-## Work: "Three products, three hard problems"
+## Work: "Six products, six hard problems"
 | Project | Headline | Outcome on resume |
 | --- | --- | --- |
 | Effiq | Exam day is a load test. | ~1.5x throughput, 99.8% stable, p95 figures |
 | Mentora | The answer is five smaller questions. | 15K+ registered users |
 | Campus Rank | Placement prep with a scoreboard. | 150+ students, still in active use |
+
+### Featured Engineering Projects
+Source: the project brief and each repository. No usage or performance figures.
+
+| Project | Headline |
+| --- | --- |
+| Trading System | No signal reaches an order unchecked. |
+| Campus Rank | Placement prep with a scoreboard. (existing case study, stack and highlights added) |
+| Paisuvo | Saved on the phone first. Synced only if you ask. |
+| Glitch9 Stream | Captured once, encoded on the GPU. |
 
 The Problem and Hard part paragraphs are interpretation of the resume bullets. **(confirm)**
 

@@ -25,6 +25,8 @@ lane, and display type narrows as waiting time falls.
 | Effiq | Before and after latency, replayed at true speed |
 | Mentora | One problem separates into five steps |
 | Campus Rank | A leaderboard you can climb (illustrative data, labelled as such) |
+| Trading System, Paisuvo, Glitch9 Stream | A stack of lanes, one per stage, that fill in order |
+| Design | HLD and LLD skills with their evidence, thirty design problems to build, then Launch day |
 | Contact | The visitor's own session as a trace. Nothing is stored or sent |
 
 ## Files
@@ -33,6 +35,8 @@ lane, and display type narrows as waiting time falls.
 index.html              content, metadata, structured data
 css/style.css           numbered sections, tokens at the top
 js/main.js              one function per feature, booted from start()
+js/hld-problems.js      fifteen system design problems, as data
+js/lld-problems.js      fifteen object design problems, as data
 assets/resume.pdf       the file behind every "Download resume" link
 assets/images/og.png    social preview, 1200 x 630
 assets/icons/           favicon, touch icon
@@ -47,11 +51,13 @@ Search `index.html` for `EDIT:`.
 
 1. **Deployed URL**: run `python3 tools/set_url.py https://your-address`. It writes the canonical link,
    `og:url`, image URLs, structured data, `sitemap.xml`, `robots.txt` and `llms.txt`. Run it again after content edits.
-2. **Campus Rank technologies**: the resume lists none, so the line is hidden.
+2. **Private repositories**: the Trading System and Paisuvo source links are hidden until those repositories are public.
 3. **Certifications**: none on the resume, so the list is hidden.
 
 Colors and type are the tokens in `:root`. Timeline bars read `data-from` and `data-to`
 (`YYYY-MM`, or `now`). Stack evidence lines are the `data-ran` attributes.
+
+Technology logos in `index.html` are from Simple Icons (CC0). The marks belong to their owners.
 
 ## Behavior
 
