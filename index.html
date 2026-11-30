@@ -56,6 +56,7 @@
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/TextPlugin.min.js"></script>
   <script defer src="js/hld-problems.js"></script>
   <script defer src="js/lld-problems.js"></script>
+  <script defer src="js/lld-code.js"></script>
   <script defer src="js/main.js"></script>
 
   <script type="application/ld+json">
@@ -1338,7 +1339,7 @@
 
         <div class="try">
           <h4>Fifteen object design problems</h4>
-          <p>The same board, one level down: choose the pattern or structure each place needs, then call the method.</p>
+          <p>The same board, one level down: choose the pattern or structure each place needs, then call the method. Solve it to see the Java.</p>
         </div>
         <div class="game lab" data-set="LLD" data-reveal>
           <div class="lab__side">
@@ -1356,6 +1357,10 @@
               <button class="btn" type="button" data-lab="next" hidden><span>Next problem</span></button>
             </div>
             <p class="lab__say" data-lab="say" aria-live="polite"></p>
+            <figure class="lab__code" data-lab="code" hidden>
+              <figcaption><span></span><button class="btn" type="button" data-lab="copy"><span>Copy code</span></button></figcaption>
+              <pre tabindex="0" aria-label="Solution code" translate="no"><code></code></pre>
+            </figure>
             <p class="data game__fine">One workable design for each problem. Others can be right too.</p>
           </div>
         </div>

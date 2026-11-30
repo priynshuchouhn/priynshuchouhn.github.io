@@ -469,9 +469,13 @@ html:not(.js) .try { display: none; }
 .node.is-ok { border-color: var(--accent); border-style: solid; }
 .node.is-broken { background: var(--fg); border-color: var(--fg); border-style: solid; color: var(--bg); }
 .node.is-broken small, .node.is-broken b, .node.is-broken .icon { color: var(--bg); }
-.lab__tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; min-height: 108px; align-content: start; }
+.lab__tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 8px; min-height: 108px; align-content: start; }
 .lab__tray button, .lab__ghost { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 12px; border: 1px solid #4a4a4a; background: var(--bg-2); font-weight: 600; font-size: 15px; line-height: 1.15; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: border-color .2s, color .2s, background .2s; }
 .lab__tray .icon, .lab__ghost .icon { font-size: 22px; color: var(--accent); }
+.lab__tray small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; line-height: 1.3; color: #b0b0b0; }
+.lab__tray .is-used small { color: #8a8a8a; }
+.lab__tray [aria-pressed="true"] small { color: var(--bg); }
+.lab__ghost small { display: none; }
 .lab__tray .is-used { border-color: #2a2a2a; color: #8a8a8a; }
 .lab__tray .is-used .icon { color: #8a8a8a; }
 .lab__tray [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
@@ -480,9 +484,19 @@ html:not(.js) .try { display: none; }
 @media (hover: hover) { .lab__tray button:hover, .node--slot:hover { border-color: var(--accent); } .lab__list button:hover { color: var(--fg); } }
 .lab__foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .lab__foot [aria-disabled="true"] { opacity: .5; }
-.lab__say { margin-top: 14px; min-height: 4.65em; max-width: 48em; color: #c9c9c9; }
+.lab__say { margin-top: 14px; min-height: 6.6em; max-width: 48em; color: #c9c9c9; }
 .lab__say b { color: var(--fg); }
 .is-won .lab__say b { color: var(--accent); }
+.lab__hint { display: block; margin-top: 8px; }
+.lab__say .lab__hint b { color: var(--accent); margin-right: 4px; }
+.lab__code { margin-top: 18px; border: 1px solid var(--line); background: var(--bg); }
+.lab__code figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 18px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.lab__code .btn { min-height: 44px; }
+.lab__code pre { margin: 0; padding: 18px; overflow-x: auto; font: 400 12.5px/1.65 var(--mono); color: #d8d8d8; tab-size: 4; scrollbar-width: thin; }
+.lab__code code { font: inherit; }
+.lab__code code b { font-weight: 400; color: var(--accent); }
+.lab__code code i { font-style: normal; color: #999; }
+.lab__code code q { quotes: none; color: #fff; }
 
 /* Launch day */
 .game { background: var(--bg-2); border: 1px solid var(--line); padding: clamp(18px, 2.6vw, 46px); }
@@ -722,7 +736,9 @@ html:not(.js) .game { display: none; }
   .node b { font-size: 13px; }
   .node small { font-size: 12px; }
   .lab__tray { grid-template-columns: 1fr 1fr; }
-  .lab__tray button { font-size: 14px; padding: 8px 10px; }
+  .lab__tray button { font-size: 14px; padding: 8px 10px; align-items: flex-start; }
+  .lab__tray small { font-size: 12.5px; }
+  .lab__code pre { padding: 14px; font-size: 11.5px; }
   .lab__foot .btn { flex: 1 1 auto; padding: 0 14px; }
   .launch__parts .icon { font-size: 18px; margin-bottom: 4px; }
   .game.launch { padding-block: 16px; }

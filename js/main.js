@@ -764,16 +764,23 @@
   // Design board: place parts into an architecture, then send a request through it.
   const icon = (k) => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${k}"></use></svg>`;
 
+  // Just enough highlighting for the Java on the board.
+  const JAVA = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(abstract|boolean|break|case|catch|char|class|default|double|else|enum|extends|final|finally|for|if|implements|import|int|interface|long|new|null|private|protected|public|record|return|static|switch|synchronized|this|throw|throws|true|false|try|var|void|volatile|while)\b|[&<>]/g;
+  const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
+  const escape = (s) => s.replace(/[&<>]/g, (c) => ESC[c]);
+  const paintJava = (src) => src.replace(JAVA, (m, note, str, word) =>
+    note ? `<i>${escape(note)}</i>` : str ? `<q>${escape(str)}</q>` : word ? `<b>${word}</b>` : ESC[m]);
+
   function setupLab(lab) {
     const data = window[lab.dataset.set];
     if (!data) { lab.hidden = true; return; }
-    const { parts, problems } = data;
+    const { parts, about, hint, problems } = data;
     const START = data.start || 'Put a part in each empty place, then send a request.';
     const READY = data.ready || 'Every place is filled. Send a request.';
     const list = $('.lab__list', lab), map = $('.lab__map', lab), tray = $('.lab__tray', lab);
-    const say = $('[data-lab="say"]', lab), runBtn = $('[data-lab="run"]', lab), nextBtn = $('[data-lab="next"]', lab), count = $('[data-lab="count"]', lab);
+    const say = $('[data-lab="say"]', lab), runBtn = $('[data-lab="run"]', lab), nextBtn = $('[data-lab="next"]', lab), count = $('[data-lab="count"]', lab), codeBox = $('[data-lab="code"]', lab);
     const solved = new Set();
-    let at = 0, p, placed = {}, picked = null, runs = 0, running = null, flow = null, nodes = {}, svg;
+    let at = 0, p, placed = {}, picked = null, runs = 0, tried = {}, running = null, flow = null, nodes = {}, svg;
 
     const isSlot = (k) => p.n[k][0][0] === '?';
     const wants = (k) => p.n[k][0].slice(1).split('|');
@@ -801,7 +808,7 @@
 
     function open(i) {
       stop();
-      at = i; p = problems[i]; placed = {}; picked = null; runs = 0;
+      at = i; p = problems[i]; placed = {}; picked = null; runs = 0; tried = {};
       $('[data-lab="name"]', lab).textContent = p.name;
       $('[data-lab="ask"]', lab).textContent = p.ask;
       const cols = Math.max(...Object.values(p.n).map((n) => n[1])) + 1;
@@ -810,9 +817,11 @@
       svg = map.firstElementChild;
       nodes = {};
       Object.entries(p.n).forEach(([k, [c, x, y, name]]) => {
-        const el = document.createElement(isSlot(k) ? 'button' : 'div');
+        const el = document.createElement('button');
+        el.type = 'button';
         el.className = 'node' + (isSlot(k) ? ' node--slot' : '');
-        if (isSlot(k)) { el.type = 'button'; el.dataset.slot = k; } else el.innerHTML = `${icon(c)}<b>${name || parts[c]}</b>`;
+        if (isSlot(k)) el.dataset.slot = k; else el.dataset.info = k;
+        if (!isSlot(k)) el.innerHTML = `${icon(c)}<b>${name || parts[c]}</b>`;
         el.style.setProperty('--x', (x + 0.5) / cols);
         el.style.setProperty('--y', (y + 0.5) / 3);
         map.append(el);
@@ -820,10 +829,10 @@
       });
       // The right parts and the decoys, in a fixed order that gives nothing away.
       const items = [...new Set([...slots().map((k) => wants(k)[0]), ...p.tray])].sort((a, b) => parts[a].localeCompare(parts[b]));
-      tray.innerHTML = items.map((k) => `<button type="button" data-part="${k}">${icon(k)}<span>${parts[k]}</span></button>`).join('');
+      tray.innerHTML = items.map((k) => `<button type="button" data-part="${k}">${icon(k)}<span>${parts[k]}<small>${about[k]}</small></span></button>`).join('');
       say.textContent = START;
       nextBtn.hidden = true;
-      paint(); progress(); wires();
+      paint(); progress(); wires(); code();
       const tab = $$('li', list)[i]; // on phones the list is a strip
       list.scrollLeft = tab.offsetLeft - list.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
       if (!REDUCED) gsap.from(Object.values(nodes), { autoAlpha: 0, scale: 0.9, stagger: 0.05, duration: 0.5, clearProps: 'scale,opacity,visibility' });
@@ -877,6 +886,33 @@
           .to(r, { autoAlpha: 0, duration: 0.1 }, when + i * 0.09 + dur);
       }
     }
+    // The solution, for as long as the problem counts as solved.
+    function code() {
+      const src = solved.has(at) && data.code?.[p.name]?.trim();
+      if (!codeBox || (!src && codeBox.hidden)) return;
+      codeBox.hidden = !src;
+      if (src) {
+        $('figcaption span', codeBox).textContent = `${p.name} in Java`;
+        $('code', codeBox).innerHTML = paintJava(src);
+      }
+      ScrollTrigger.refresh(); // the page below has moved
+    }
+    $('[data-lab="copy"]', lab)?.addEventListener('click', async (e) => {
+      const label = $('span', e.currentTarget);
+      try { await navigator.clipboard.writeText($('code', codeBox).textContent); label.textContent = 'Copied'; }
+      catch { label.textContent = 'Press Ctrl or Cmd + C'; getSelection().selectAllChildren($('code', codeBox)); }
+      setTimeout(() => { label.textContent = 'Copy code'; }, 2000);
+    });
+    // Each different wrong part earns a stronger hint: a question, then two choices, then the answer.
+    function clue(k) {
+      const best = wants(k)[0], seen = tried[k] ||= new Set();
+      if (placed[k]) seen.add(placed[k]);
+      if (seen.size < 2) return hint[best];
+      const other = p.tray.find((c) => !wants(k).includes(c) && !seen.has(c));
+      if (seen.size > 2 || !other) return `Use ${parts[best]}. ${about[best]}`;
+      const [a, b] = [best, other].sort((x, y) => parts[x].localeCompare(parts[y]));
+      return `It is one of these two: ${parts[a]} or ${parts[b]}.`;
+    }
     const good = (k) => !isSlot(k) || wants(k).includes(placed[k]);
 
     function won() {
@@ -888,7 +924,7 @@
       const all = solved.size === problems.length;
       $('span', nextBtn).textContent = all ? 'Start again' : 'Next problem';
       nextBtn.hidden = false;
-      progress();
+      progress(); code();
       if (first && !REDUCED) gsap.fromTo($$('button', list)[at], { backgroundColor: COLOR.accent }, { backgroundColor: 'rgba(0,0,0,0)', duration: 1, clearProps: 'backgroundColor' });
       if (!REDUCED) traffic();
     }
@@ -901,7 +937,7 @@
       nodes[k].classList.add('is-broken');
       runBtn.setAttribute('aria-disabled', 'false');
       const c = placed[k];
-      say.innerHTML = `<b>${c ? `${parts[c]} ${data.misfit || 'cannot do that job.'}` : 'Nothing is there.'}</b> ${p.n[k][4]}`;
+      say.innerHTML = `<b>${c ? `${parts[c]} ${data.misfit || 'cannot do that job.'}` : 'Nothing is there.'}</b> ${p.n[k][4]}<span class="lab__hint"><b>Hint for “${p.n[k][3]}”</b> ${clue(k)}</span>`;
       if (REDUCED) return;
       const [x, y] = centre(k);
       $$('.pk', svg).slice(-4).forEach((r, i) => {
@@ -950,6 +986,12 @@
       paint();
     });
     map.addEventListener('click', (e) => {
+      const fixed = e.target.closest('[data-info]');
+      if (fixed) {
+        const [c, , , name] = p.n[fixed.dataset.info];
+        say.innerHTML = `<b>${name && name !== parts[c] ? `${name} (${parts[c].toLowerCase()})` : parts[c]}.</b> ${about[c]}`;
+        return;
+      }
       const b = e.target.closest('[data-slot]');
       if (!b) return;
       const k = b.dataset.slot;

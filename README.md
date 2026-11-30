@@ -37,6 +37,7 @@ css/style.css           numbered sections, tokens at the top
 js/main.js              one function per feature, booted from start()
 js/hld-problems.js      fifteen system design problems, as data
 js/lld-problems.js      fifteen object design problems, as data
+js/lld-code.js          the Java solution to each, shown once it is solved
 assets/resume.pdf       the file behind every "Download resume" link
 assets/images/og.png    social preview, 1200 x 630
 assets/icons/           favicon, touch icon
