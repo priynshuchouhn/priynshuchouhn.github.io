@@ -191,8 +191,9 @@ main section { position: relative; }
 .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 88px var(--gutter) 26px; overflow: clip; }
 .hero__name { font-size: clamp(56px, 13.6vw, 250px); font-weight: 900; font-stretch: 100%; line-height: .86; letter-spacing: -.045em; text-transform: uppercase; }
 .hero__name span { display: block; }
-/* With scripting, the canvas draws the name and the h1 stays for assistive tech. */
-.js .hero__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.hero__portrait { width: clamp(150px, 24vw, 380px); height: auto; margin-bottom: 20px; filter: grayscale(1) contrast(1.1); }
+/* With scripting, the canvas draws the portrait and name; the markup stays for assistive tech. */
+.js .hero__name, .js .hero__portrait { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero__canvas { display: none; }
 .js .hero__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .hero__foot { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 80px); align-items: end; pointer-events: none; }
@@ -293,6 +294,15 @@ html:not(.js) .hero__meter, html:not(.js) .visit, html:not(.js) .stack__readout 
 .stack__readout b:empty { display: none; }
 
 /* 11 ─ Work --------------------------------------------------------------- */
+.voices { padding: var(--section) var(--gutter); border-top: 1px solid var(--line); }
+.voices__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 44px clamp(28px, 4vw, 80px); margin-top: clamp(44px, 5vw, 84px); }
+.voice { display: flex; flex-direction: column; justify-content: flex-start; gap: 24px; margin: 0; padding-top: 22px; border-top: 2px solid var(--accent); }
+.voice blockquote { margin: 0; font-size: clamp(22px, 2vw, 32px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; text-wrap: pretty; }
+.voice figcaption span { display: block; }
+.voice figcaption a { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 2px; }
+@media (hover: hover) { .voice figcaption a:hover { color: var(--accent); } }
+.voices__more { margin-top: clamp(34px, 4vw, 60px); }
+.voice figcaption span { color: var(--muted); }
 .work { padding-top: var(--section); }
 .work__title { padding: 0 var(--gutter); }
 .case { padding: clamp(80px, 10vw, 170px) var(--gutter) 0; }
@@ -302,6 +312,11 @@ html:not(.js) .hero__meter, html:not(.js) .visit, html:not(.js) .stack__readout 
 .case__body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(30px, 3.6vw, 64px) clamp(28px, 5vw, 100px); margin-top: clamp(44px, 5vw, 84px); }
 .case__col h4 { font-size: var(--t-body); font-weight: 600; color: var(--accent); margin-bottom: 8px; }
 .case__col p { color: #c9c9c9; max-width: 36em; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px clamp(20px, 2.4vw, 44px); margin-top: clamp(44px, 5vw, 84px); }
+.shot:only-child { grid-column: 1 / -1; max-width: 1100px; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid #303030; }
+.shot figcaption { margin-top: 12px; color: var(--muted); }
+@media (hover: hover) { .shot a:hover img { border-color: var(--accent); } }
 .case__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; margin-top: 34px; }
 .case__foot p { color: var(--muted); }
 .facts li { color: #c9c9c9; }
@@ -624,6 +639,12 @@ html:not(.js) .game { display: none; }
 .contact__title { font-size: clamp(72px, min(18.2vw, 27vh), 350px); font-weight: 900; font-stretch: 100%; line-height: .8; letter-spacing: -.055em; }
 .contact__title .mask { display: block; width: fit-content; }
 .contact__lede { font-size: clamp(19px, 2vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; max-width: 27em; margin-top: clamp(34px, 3.4vw, 60px); text-wrap: balance; }
+.contact__pitch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(30px, 5vw, 110px); align-items: start; margin-top: clamp(34px, 3.4vw, 60px); }
+.contact__pitch .contact__lede { margin-top: 0; }
+.contact__open { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 2.6vw, 50px); width: 100%; padding-top: 12px; border-top: 2px solid var(--bg); }
+@media (max-width: 1100px) { .contact__pitch { grid-template-columns: minmax(0, 1fr); } }
+.contact__open dt { font-size: 15px; margin-bottom: 4px; }
+.contact__open dd { margin: 0; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .contact__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: clamp(18px, 1.8vw, 32px); }
 .contact__email { position: relative; font-size: clamp(22px, 4.4vw, 78px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; overflow-wrap: anywhere; background: linear-gradient(currentColor, currentColor) 0 100%/100% .055em no-repeat; padding-bottom: .06em; transition: background-size .6s var(--ease); }
 @media (hover: hover) { .contact__email:hover { background-size: 0 .055em; background-position: 100% 100%; } }
@@ -687,7 +708,7 @@ html:not(.js) .game { display: none; }
   .spec { grid-template-columns: minmax(0, 1fr); }
   .spec__tech { display: flex; flex-wrap: wrap; gap: 2px 22px; }
   .board, .flow { margin: 8px calc(var(--gutter) * -1) 0; border-inline: 0; }
-  .edu__body, .contact__grid, .answers__row { grid-template-columns: 1fr; }
+  .edu__body, .contact__grid, .contact__pitch, .answers__row { grid-template-columns: minmax(0, 1fr); }
   .judge { grid-template-columns: minmax(0, 1fr); }
   .launch__parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .lab { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -715,7 +736,8 @@ html:not(.js) .game { display: none; }
   .role__meta div { grid-template-columns: 6em 1fr; }
   .trace__axis span { padding-left: 5px; font-size: 11px; }
   .span { padding-left: 9px; }
-  .case__body, .spec__list { grid-template-columns: 1fr; }
+  .case__body, .spec__list, .shots { grid-template-columns: 1fr; }
+  .contact__open { grid-template-columns: 1fr; }
   .case--effiq .case__name { margin-left: -.02em; }
   .case__intro { padding-top: 46px; }
   .lane { grid-template-columns: 1fr auto; }

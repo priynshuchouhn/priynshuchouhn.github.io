@@ -27,6 +27,7 @@ measure it again. Then I work out what happens when it fails. **(confirm: engine
 ## Experience: "Learned in production"
 | Line | Resume evidence |
 | --- | --- |
+| XYPT built with Java, Spring Boot | Confirmed by Priyanshu, not on the resume yet |
 | API latency down 30% | XYPT bullet 1 |
 | Safe to receive twice | XYPT bullet 2, idempotency |
 | The server speaks first | XYPT bullet 3, WebSocket |
@@ -64,3 +65,23 @@ Got a system that slows down when everyone shows up? Tell me about it.
 ## Cut in review
 "Passionate", "scalable solutions", "cutting-edge", "seamless", "leveraging", "robust", "The stack, with receipts"
 (a joke before a benefit), "Three things I built" (says nothing), "Feel the difference" (advertising).
+
+## Availability
+Open to the right Backend, Java / Spring Boot or Full-stack Engineer role. Remote, Mumbai, relocating in India or abroad. Notice period left off.
+
+> Keep the tone selective: two short facts in Contact, nothing in the hero, no badges or filled boxes.
+> Source: confirmed by Priyanshu, December 2026. Update Contact, Quick answers (page and JSON-LD) and llms.txt together.
+
+## In their words
+| Person | Relationship on LinkedIn | Date | Edits |
+| --- | --- | --- | --- |
+| Lalit Chouhan | Same team (Murch Code, confirmed by Priyanshu) | 10 August 2023 | Two consecutive sentences, unchanged |
+| Sonu Gupta | Mentor | 26 October 2026 | Two sentences, gap marked; "Dy." spelled out in the title |
+| Lt Col (Dr) Rajesh Kapur (Retd) | Teacher | 26 October 2026 | Two sentences, gap marked |
+
+> Source: LinkedIn recommendations, supplied by Priyanshu, December 2026.
+
+## Asking for a quote
+> Hi [name], I'm updating my portfolio and would value a line from you on working together on [project].
+> Two or three sentences is plenty: what I was responsible for, and one thing that changed because of it.
+> May I show it with your name and title? I'll send you the page before it goes live.

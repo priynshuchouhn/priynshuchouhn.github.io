@@ -6,8 +6,12 @@ Facts below come from the resume linked under Links, and from the project reposi
 
 ## Experience
 
-- Software Engineer, XYPT Media Pvt. Ltd, September 2025 to present, remote. Reduced API latency by 30% on a cloud gaming platform with 320K+ registered users and up to 12K concurrent users, by redesigning MongoDB schemas and indexes and caching in Redis. Designed RabbitMQ payment and session workflows with idempotency controls. Built WebSocket real-time event delivery and session allocation safeguards.
+- Software Engineer, XYPT Media Pvt. Ltd, September 2025 to present, remote. Works in Java and Spring Boot. Reduced API latency by 30% on a cloud gaming platform with 320K+ registered users and up to 12K concurrent users, by redesigning MongoDB schemas and indexes and caching in Redis. Designed RabbitMQ payment and session workflows with idempotency controls. Built WebSocket real-time event delivery and session allocation safeguards.
 - Software Engineer, Murch Code Technologies, January 2023 to September 2024, on-site in Pali, Rajasthan. Led a three-developer team and owned a Java and Spring Boot logistics platform for an Australian client, with user, admin and delivery-agent portals supporting 1,000+ monthly orders. Deployed and maintained production applications on AWS.
+
+## Open to
+
+- Backend Engineer, Java / Spring Boot Engineer and Full-stack Engineer roles. Remote, Mumbai, or relocating elsewhere in India or abroad.
 
 ## Projects
 

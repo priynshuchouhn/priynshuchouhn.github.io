@@ -55,12 +55,14 @@
     }
   }
 
-  /* 1. Hero: the name as lanes, carrying traffic -------------------------- */
+  /* 1. Hero: the portrait and name as lanes, carrying traffic ------------- */
   function createHero() {
     const hero = $('.hero');
     const canvas = $('.hero__canvas');
     const ctx = canvas.getContext('2d', { alpha: false });
     const foot = $('.hero__foot');
+    const portrait = $('.hero__portrait');
+    let portraitFailed = false;
     const inflight = $('[data-inflight]');
     const frameOut = $('[data-frame]');
     const state = { reveal: REDUCED ? 1 : 0, exit: 0, focus: 0 };
@@ -74,7 +76,7 @@
       const r = hero.getBoundingClientRect();
       if (!r.width) return;
       W = r.width; H = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = W * dpr; canvas.height = H * dpr;
 
       const phone = W <= 640;
@@ -84,14 +86,24 @@
       const boxH = Math.max(120, bottom - top);
       pitch = phone ? clamp(4, 6, boxH / 54) : clamp(6, 10, W / 190);
       const gap = pitch * (phone ? 2 : 3);
-      const lineH = Math.floor((boxH - gap) / 2 / pitch) * pitch;
+
+      // The portrait leads: left of the name on wide screens, above it on
+      // phones and upright tablets, where sharing the width would crush the letters.
+      const stacked = phone || W / boxH < 1.9;
+      const aspect = portraitFailed ? 0 : 600 / 717;
+      const faceRows = aspect ? Math.floor((stacked ? boxH * 0.5 : boxH) / pitch) : 0;
+      const faceW = faceRows * pitch * aspect;
+      const nameX = gutter + (stacked || !aspect ? 0 : faceW + clamp(20, 44, W * 0.024));
+      const nameTop = top + (stacked && aspect ? faceRows * pitch + gap : 0);
+      const nameW = W - gutter - nameX;
+      const lineH = Math.floor((top + boxH - nameTop - gap) / 2 / pitch) * pitch;
 
       const off = document.createElement('canvas');
       off.width = Math.ceil(W); off.height = Math.ceil(H);
       const o = off.getContext('2d', { willReadFrequently: true });
       o.textBaseline = 'alphabetic';
       // Wide letters on wide screens, condensed on tall ones; then fitted exactly.
-      const width = phone ? 'extra-condensed' : (W / boxH > 2.6 ? 'expanded' : 'normal');
+      const width = phone ? 'extra-condensed' : (nameW / boxH > 2.6 ? 'expanded' : nameW / boxH > 1.9 ? 'normal' : 'condensed');
       ['PRIYANSHU', 'CHOUHAN'].forEach((word, i) => {
         o.setTransform(1, 0, 0, 1, 0, 0);
         o.font = `${width} 900 200px Archivo, "Helvetica Neue", Arial, sans-serif`;
@@ -100,8 +112,8 @@
         const track = phone ? 9 : 0;
         const inkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight + track * (word.length - 1);
         const inkH = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-        const sx = (W - gutter * 2) / inkW, sy = lineH / inkH;
-        o.setTransform(sx, 0, 0, sy, gutter, top + i * (lineH + gap));
+        const sx = nameW / inkW, sy = lineH / inkH;
+        o.setTransform(sx, 0, 0, sy, nameX, nameTop + i * (lineH + gap));
         [...word].forEach((ch, c) => o.fillText(
           ch, m.actualBoundingBoxLeft + o.measureText(word.slice(0, c)).width + c * track, m.actualBoundingBoxAscent));
       });
@@ -110,8 +122,20 @@
       rows = [];
       let seed = 7;
       const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      const face = sampleFace(faceRows, faceW);
+      const faceX = stacked ? (W - faceW) / 2 : gutter;
+      const laneAt = new Map();
+      face.forEach((subs, i) => {
+        const row = { y: top + (i + 0.5) * pitch, runs: [], face: [], drift: (rnd() - 0.5) * 2 };
+        subs.forEach((cells, s) => cells.forEach((c) => row.face.push({
+          x: faceX + c.x, w: c.w, k: c.k, dy: ((s + 0.5) / subs.length - 0.5) * pitch,
+          lane: 1 / subs.length, delay: ((faceX + c.x) / W) * 0.45 + rnd() * 0.12,
+        })));
+        laneAt.set(Math.round(row.y), row);
+        rows.push(row);
+      });
       for (let l = 0; l < 2; l++) {
-        const y0 = top + l * (lineH + gap);
+        const y0 = nameTop + l * (lineH + gap);
         for (let y = y0; y < y0 + lineH - 0.5; y += pitch) {
           const sy = Math.min(off.height - 1, Math.round(y + pitch / 2));
           const runs = [];
@@ -121,11 +145,63 @@
             if (on && start < 0) start = x;
             if (!on && start >= 0) { runs.push({ a: start, b: x, delay: (start / W) * 0.45 + rnd() * 0.3 }); start = -1; }
           }
-          rows.push({ y: y + pitch / 2, runs, drift: (rnd() - 0.5) * 2 });
+          // Beside the portrait, a lane runs through both.
+          const shared = laneAt.get(Math.round(y + pitch / 2));
+          if (shared) shared.runs = runs;
+          else rows.push({ y: y + pitch / 2, runs, face: [], drift: (rnd() - 0.5) * 2 });
         }
       }
       packets = [];
       for (let i = 0; i < (phone ? 12 : 26); i++) spawn(true);
+    }
+
+    // Read the photo as brightness: light is a thick lane, shadow a thin one. Each
+    // lane is split into finer ones so the face keeps its detail.
+    function sampleFace(count, width) {
+      if (!count || !portrait.complete || !portrait.naturalWidth) return [];
+      const SUB = pitch >= 5 ? 3 : 2, STEP = 1, LEVELS = 16;
+      const cols = Math.max(1, Math.round(width / STEP)), lines = count * SUB;
+      const off = document.createElement('canvas');
+      off.width = cols; off.height = lines;
+      const o = off.getContext('2d', { willReadFrequently: true });
+      o.imageSmoothingQuality = 'high';
+      o.drawImage(portrait, 0, 0, cols, lines);
+      let px;
+      try { px = o.getImageData(0, 0, cols, lines).data; }
+      catch (_) { portraitFailed = true; return []; } // file://: pixels are off limits
+      const cw = width / cols, out = [];
+      const lum = new Float32Array(cols * lines);
+      for (let i = 0; i < lum.length; i++) lum[i] = (px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11) / 255;
+      // Unsharp mask at lane resolution: brightness against its surroundings, inside
+      // the cut-out only. Glasses, eyes and beard survive the coarse lanes.
+      const rx = 6, ry = 2;
+      const sharp = (x, i) => {
+        let sum = 0, n = 0;
+        for (let v = Math.max(0, i - ry); v <= Math.min(lines - 1, i + ry); v++) {
+          for (let u = Math.max(0, x - rx); u <= Math.min(cols - 1, x + rx); u += 2) {
+            if (px[(v * cols + u) * 4 + 3] >= 128) { sum += lum[v * cols + u]; n++; }
+          }
+        }
+        const c = lum[i * cols + x];
+        return c + (c - sum / (n || 1)) * 1.1;
+      };
+      for (let i = 0; i < lines; i++) {
+        const cells = [];
+        let cur = null;
+        for (let x = 0; x < cols; x++) {
+          const n = (i * cols + x) * 4;
+          if (px[n + 3] < 128) { cur = null; continue; }
+          const v = clamp(0, 1, (sharp(x, i) - 0.12) / 0.7);
+          const tone = v * 0.45 + v * v * (3 - 2 * v) * 0.55; // a gentle S: deeper shadow, brighter skin
+          const level = Math.round(tone * LEVELS);
+          // Same tone as the neighbour: extend its run, up to the name's chunk size.
+          if (cur && Math.abs(cur.level - level) <= (cur.w < 2 ? 1 : 0) && cur.w < 12) cur.w += cw;
+          else cells.push(cur = { x: x * cw, w: cw, level, k: 0.08 + 0.74 * level / LEVELS });
+        }
+        if (i % SUB === 0) out.push([]);
+        out[out.length - 1].push(cells);
+      }
+      return out;
     }
 
     function spawn(anywhere) {
@@ -136,6 +212,21 @@
         len: 24 + Math.random() * 90,
         v: (0.16 + Math.random() * 0.34) * (W < 641 ? 0.6 : 1) * W / 1000,
       });
+    }
+
+    // Lanes start on a whole device pixel, so their edges stay hard.
+    const snap = (y) => Math.round(y * dpr) / dpr;
+
+    function faceHeight(c, row, t, r, nearRow, reach) {
+      const p = clamp(0, 1, (state.reveal * 1.75 - c.delay) / 0.7);
+      if (p <= 0) return 0;
+      let k = c.k * (1 + 0.07 * Math.sin(c.x * 0.0052 + t * 0.0006 + r * 0.16));
+      if (nearRow) {
+        const dx = c.x + c.w / 2 - pointer.x, dy = row.y + c.dy - pointer.y;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d < reach) { const f = 1 - d / reach; k *= 1 + f * f * (3 - 2 * f) * 0.4 * state.focus; }
+      }
+      return pitch * c.lane * Math.min(k, 1.06) * (1 - Math.pow(1 - p, 4)) * (1 - state.exit * 0.7);
     }
 
     function draw(t, dt) {
@@ -173,6 +264,10 @@
             ctx.fillRect(x + dx, row.y - h / 2, w + 0.4, h);
           }
         }
+        for (const c of row.face) {
+          const h = faceHeight(c, row, t, r, nearRow, reach);
+          if (h > 0) ctx.fillRect(c.x + dx, snap(row.y + c.dy - pitch * c.lane / 2), c.w + 0.3, h);
+        }
       }
 
       // Traffic. Faint between letters, bright inside them.
@@ -189,6 +284,12 @@
           for (const run of row.runs) {
             const s = Math.max(a, run.a), n = Math.min(b, run.b);
             if (n > s) ctx.fillRect(s + dx, row.y - pitch * 0.46, n - s, pitch * 0.92);
+          }
+          // Tinted, not filled in, so the face stays readable under load.
+          for (const c of row.face) {
+            const s = Math.max(a, c.x), n = Math.min(b, c.x + c.w);
+            const h = n > s ? pitch * c.lane * Math.max(c.k, 0.3) * (1 - exit * 0.7) : 0;
+            if (h) ctx.fillRect(s + dx, snap(row.y + c.dy - pitch * c.lane / 2), n - s + 0.3, h);
           }
         }
         if (a > W + 20) packets.splice(i, 1);
@@ -219,12 +320,22 @@
 
     if (REDUCED) $('.hero__meter').hidden = true; // no traffic to send
     build();
+    const rebuild = () => {
+      const had = !portraitFailed;
+      build();
+      if (had && portraitFailed) build(); // laid out for a portrait it could not read
+      if (REDUCED) draw(0, 0);
+    };
+    if (!portrait.complete) {
+      portrait.addEventListener('load', rebuild, { once: true });
+      portrait.addEventListener('error', () => { portraitFailed = true; rebuild(); }, { once: true });
+    } else if (!portrait.naturalWidth || portraitFailed) { portraitFailed = true; build(); }
     let rt, lastW = innerWidth;
     addEventListener('resize', () => {
       // Phone URL bars change height only; rebuilding then would flicker.
       if (innerWidth === lastW && !FINE) return;
       lastW = innerWidth;
-      clearTimeout(rt); rt = setTimeout(() => { build(); if (REDUCED) draw(0, 0); }, 160);
+      clearTimeout(rt); rt = setTimeout(rebuild, 160);
     });
 
     if (REDUCED) {
@@ -1505,7 +1616,7 @@
       scrollTrigger: { trigger: '.contact', start: 'top 92%', end: 'top 22%', scrub: 0.3 },
     });
     gsap.from('.contact__title .mask > span', { yPercent: 115, stagger: 0.12, duration: 1.3, scrollTrigger: { trigger: '.contact', start: 'top 42%', once: true } });
-    gsap.from('.contact__lede, .contact__mail', { stagger: 0.12, opacity: 0, y: 30, scrollTrigger: { trigger: '.contact', start: 'top 30%', once: true } });
+    gsap.from('.contact__lede, .contact__open, .contact__mail', { stagger: 0.12, opacity: 0, y: 30, scrollTrigger: { trigger: '.contact', start: 'top 30%', once: true } });
   }
 
   // "Your visit, traced": records which section is on screen, then draws it to scale.
@@ -1554,6 +1665,7 @@
     setupAbout();
     $$('.exp [data-lines]').forEach(maskLines);
     setupExperience();
+    $$('.voices [data-lines]').forEach(maskLines);
     setupStack();
     $$('.work [data-lines]').forEach(maskLines);
     $$('[data-reveal]').forEach(reveal);
