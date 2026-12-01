@@ -2,7 +2,10 @@
 name: Refresh activity stats
 on:
   schedule:
+    # Scheduled Actions are best-effort and can occasionally be delayed or dropped.
+    # Two off-peak runs keep the stats fresh even if GitHub misses one invocation.
     - cron: "37 1 * * *"
+    - cron: "17 13 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 .github/scripts/update_stats.py
       - name: Commit and rebuild if anything changed
         env:
