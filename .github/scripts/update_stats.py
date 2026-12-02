@@ -3,10 +3,11 @@
 
     python3 .github/scripts/update_stats.py
 
-No tokens and no packages. Each source is independent: if one cannot be read, its last
+No packages. Optional CF_API_KEY and CF_API_SECRET sign the Codeforces calls, so solves
+in private groups and mashups are counted too. Each source is independent: if one cannot be read, its last
 good numbers (and the date they were counted) stay on the page.
 """
-import datetime, json, re, sys, urllib.request
+import datetime, hashlib, json, os, re, secrets, string, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 USER = "priynshuchouhn"
@@ -46,10 +47,29 @@ def leetcode():
     return {"solved": n["All"], "easy": n["Easy"], "medium": n["Medium"], "hard": n["Hard"]}
 
 
+def cf_api(method, **params):
+    """Call the Codeforces API, signed when CF_API_KEY and CF_API_SECRET are set.
+
+    A signed call also returns submissions in private groups and mashups, which the
+    public API leaves out (they still count towards the profile's solved number).
+    """
+    key, secret = os.environ.get("CF_API_KEY"), os.environ.get("CF_API_SECRET")
+    if key and secret:
+        params.update(apiKey=key, time=int(time.time()))
+        query = urllib.parse.urlencode(sorted((k, str(v)) for k, v in params.items()))
+        rand = "".join(secrets.choice(string.digits) for _ in range(6))
+        sig = hashlib.sha512(f"{rand}/{method}?{query}#{secret}".encode()).hexdigest()
+        query += f"&apiSig={rand}{sig}"
+    else:
+        query = urllib.parse.urlencode(params)
+    return json.loads(get(f"https://codeforces.com/api/{method}?{query}"))["result"]
+
+
 def codeforces():
-    runs = json.loads(get(f"https://codeforces.com/api/user.status?handle={USER}"))["result"]
-    solved = {(r["problem"].get("contestId"), r["problem"]["index"]) for r in runs if r.get("verdict") == "OK"}
-    rated = json.loads(get(f"https://codeforces.com/api/user.rating?handle={USER}"))["result"]
+    runs = cf_api("user.status", handle=USER)
+    # Key by contest and name: a problem in a private mashup has no contestId of its own to dedupe on.
+    solved = {(r["problem"].get("contestId"), r["problem"]["index"], r["problem"]["name"]) for r in runs if r.get("verdict") == "OK"}
+    rated = cf_api("user.rating", handle=USER)
     return {"solved": len(solved), "ratings": [int(r["newRating"]) for r in rated]}
 
 

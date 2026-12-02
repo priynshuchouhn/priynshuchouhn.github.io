@@ -18,6 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 .github/scripts/update_stats.py
+        env:
+          # Optional. Without them, Codeforces solves in private groups and mashups are not counted.
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_SECRET: ${{ secrets.CF_API_SECRET }}
       - name: Commit and rebuild if anything changed
         env:
           GH_TOKEN: ${{ github.token }}

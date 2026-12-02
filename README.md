@@ -76,6 +76,8 @@ Technology logos in `index.html` are from Simple Icons (CC0). The marks belong t
 ## Activity section
 
 GitHub, LeetCode, Codeforces and CodeChef numbers are written into `index.html` by
-`python3 .github/scripts/update_stats.py`, from public profiles, with no tokens. On GitHub, the
-`stats.yml` workflow runs it daily. If a site cannot be read, its last numbers stay. Edit the markup
+`python3 .github/scripts/update_stats.py`, from public profiles. On GitHub, the
+`stats.yml` workflow runs it daily. Codeforces solves in private groups and mashups only show up
+when the `CF_API_KEY` and `CF_API_SECRET` repository secrets are set (create the key at
+codeforces.com/settings/api). If a site cannot be read, its last numbers stay. Edit the markup
 in the script, since anything between the `stats` markers is overwritten.
