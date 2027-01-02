@@ -1,4 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://priynshuchouhn.github.io/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/resources/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/interview-questions/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/java-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/spring-boot-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/sql-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/sql-sheet/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/dsa-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/dsa-sheet/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/dsa-pattern-mindmap/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/dsa-cheatsheet/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/os-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/networks-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/dbms-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/hld-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/lld-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/microservices-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/testing-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/genai-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
+  <url><loc>https://priynshuchouhn.github.io/hr-quick-revision/</loc><lastmod>2027-01-02</lastmod></url>
 </urlset>
