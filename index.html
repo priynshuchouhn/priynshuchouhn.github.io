@@ -58,6 +58,7 @@
   <script defer src="js/lld-problems.js"></script>
   <script defer src="js/lld-code.js"></script>
   <script defer src="js/main.js"></script>
+  <script defer src="js/analytics.js"></script>
 
   <script type="application/ld+json">
 {
@@ -1612,12 +1613,13 @@
 
           <figure class="visit" aria-labelledby="visit-cap">
             <div class="visit__rows" aria-hidden="true"></div>
-            <figcaption id="visit-cap">Your visit, traced. <span data-visit-total></span> Measured in this tab and sent nowhere.</figcaption>
+            <figcaption id="visit-cap">Your visit, traced. <span data-visit-total></span> This trace is measured in your tab and stays there.</figcaption>
           </figure>
         </div>
 
         <footer class="foot">
           <p>Priyanshu Chouhan. Based in Mumbai, working remotely.</p>
+          <button class="foot__choices" type="button" data-analytics-choices>Analytics choices</button>
           <a class="foot__top" href="#hero" data-magnetic>Back to top</a>
         </footer>
       </div>
